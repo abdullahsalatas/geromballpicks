@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T03:20:00+07:00",
+  "source": "treg_weekly",
+  "candidates": [
+    {
+      "rawId": "treg-2026w51-0001",
+      "name": "Baseus Bowie MA10 Pro",
+      "brand": "Baseus",
+      "category": "electronics-gadgets",
+      "priceIdr": 549000,
+      "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+      "suggestedVouch": "TWS ANC yang bikin KRL jam pulang kantor jauh lebih tenang, baterainya awet seharian.",
+      "storeCheck": {
+        "officialStore": "Baseus Official Store (Tokopedia)",
+        "officialStoreUrl": "https://www.tokopedia.com/search?q=baseus%20bowie%20ma10%20pro",
+        "priceToValue": "ANC terasa di KRL untuk harga di bawah 600 ribu.",
+        "reputation": "Garansi resmi 18 bulan, distributor resmi sejak 2019."
+      },
+      "routes": [
+        {
+          "network": "tokopedia",
+          "label": "Tokopedia",
+          "url": "https://www.tokopedia.com/search?q=baseus%20bowie%20ma10%20pro",
+          "rate": 0.05,
+          "capIdr": 20000
+        },
+        {
+          "network": "shopee_xtra",
+          "label": "Shopee",
+          "url": "https://shopee.co.id/search?keyword=baseus%20bowie%20ma10%20pro",
+          "rate": 0.03,
+          "xtraRate": 0.05,
+          "capIdr": 10000
+        }
+      ],
+      "mentions": [
+        {
+          "platform": "x",
+          "handle": "@anakkrlbogor",
+          "text": "udah 7 bulan pake bowie ma10 pro tiap hari di KRL bogor, ANC-nya redam suara kereta. minusnya case agak licin",
+          "url": "https://x.com/search?q=udah%207%20bulan%20pake%20bowie%20ma10&f=live",
+          "postedAt": "2026-04-14T07:20:00+07:00",
+          "account": {
+            "ageDays": 2100,
+            "followers": 540,
+            "following": 480,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        },
+        {
+          "platform": "reddit",
+          "handle": "u/audiohemat",
+          "text": "Pindah dari Galaxy Buds FE ke Bowie MA10 Pro, ANC jauh lebih kerasa. Udah 5 bulan, tapi mic buat call di jalan agak kurang.",
+          "url": "https://www.reddit.com/r/indonesia/search/?q=Pindah%20dari%20Galaxy%20Buds%20FE%20ke",
+          "postedAt": "2026-06-02T21:10:00+07:00",
+          "account": {
+            "ageDays": 2600,
+            "followers": 80,
+            "following": 60,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        },
+        {
+          "platform": "threads",
+          "handle": "@kerjadarikafe",
+          "text": "3 bulan dipake kerja di kafe, baterai masih tembus 8 jam. sayangnya app-nya kadang lemot connect",
+          "url": "https://www.threads.net/search?q=3%20bulan%20dipake%20kerja%20di%20kafe%2C",
+          "postedAt": "2026-08-19T13:05:00+07:00",
+          "account": {
+            "ageDays": 1300,
+            "followers": 900,
+            "following": 700,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        },
+        {
+          "platform": "youtube",
+          "handle": "@reviewjujursurabaya",
+          "text": "Saya pakai Bowie MA10 Pro sudah 6 bulan untuk perjalanan Surabaya-Jakarta, ANC oke. Kekurangannya bass agak berlebihan dibanding Sony.",
+          "url": "https://www.youtube.com/results?search_query=Saya%20pakai%20Bowie%20MA10%20Pro%20sudah",
+          "postedAt": "2026-10-07T19:45:00+07:00",
+          "account": {
+            "ageDays": 3000,
+            "followers": 1200,
+            "following": 400,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        },
+        {
+          "platform": "x",
+          "handle": "@gymdipagi",
+          "text": "bowie ma10 pro udah 4 bulan kena keringat di gym aman. cuma ear tip bawaan agak kegedean, ganti ukuran S",
+          "url": "https://x.com/search?q=bowie%20ma10%20pro%20udah%204%20bulan&f=live",
+          "postedAt": "2026-11-26T06:30:00+07:00",
+          "account": {
+            "ageDays": 1700,
+            "followers": 620,
+            "following": 600,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        }
+      ],
+      "counterScrape": {
+        "queries": [
+          "nyesel",
+          "overrated",
+          "rusak",
+          "zonk",
+          "kecewa",
+          "gak worth"
+        ],
+        "scrapedAt": "2026-12-22T03:12:00+07:00",
+        "mentions": [
+          {
+            "platform": "x",
+            "handle": "@kecewaaudio",
+            "text": "nyesel beli bowie ma10 pro di toko non-resmi, case-nya rusak engsel dalam 3 bulan. belinya di official aja",
+            "url": "https://x.com/search?q=nyesel%20beli%20bowie%20ma10%20pro%20di&f=live",
+            "postedAt": "2026-09-03T12:00:00+07:00",
+            "account": {
+              "ageDays": 1500,
+              "followers": 300,
+              "following": 320,
+              "bio": "Kerja, bola, kopi.",
+              "topicDiversity": 0.8
+            }
+          }
+        ]
+      },
+      "scrapedAt": "2026-12-22T03:00:00+07:00"
+    },
+    {
+      "rawId": "treg-2026w51-0002",
+      "name": "SlimKopi Diet Coffee 10 Sachet",
+      "brand": "SlimKopi",
+      "category": "wellness",
+      "priceIdr": 89000,
+      "storeCheck": {
+        "officialStore": null,
+        "priceToValue": "",
+        "reputation": ""
+      },
+      "routes": [
+        {
+          "network": "tiktok_shop",
+          "label": "TikTok Shop",
+          "url": "https://www.tiktok.com/search?q=slimkopi",
+          "rate": 0.2
+        }
+      ],
+      "mentions": [
+        {
+          "platform": "tiktok",
+          "handle": "@langsingtiaphari",
+          "text": "Kopi diet ini bagus banget wajib punya!! perut auto rata, cek keranjang kuning ya",
+          "url": "https://www.tiktok.com/search?q=Kopi%20diet%20ini%20bagus%20banget%20wajib",
+          "postedAt": "2026-12-18T20:01:00+07:00",
+          "account": {
+            "ageDays": 19,
+            "followers": 70,
+            "following": 2600,
+            "bio": "racun shopee | open endorse",
+            "topicDiversity": 0.05
+          }
+        },
+        {
+          "platform": "tiktok",
+          "handle": "@racundiet.id",
+          "text": "Kopi diet ini bagus banget wajib punya!! perut auto rata, cek keranjang kuning yaa",
+          "url": "https://www.tiktok.com/search?q=Kopi%20diet%20ini%20bagus%20banget%20wajib",
+          "postedAt": "2026-12-18T20:03:00+07:00",
+          "account": {
+            "ageDays": 19,
+            "followers": 70,
+            "following": 2600,
+            "bio": "racun shopee | open endorse",
+            "topicDiversity": 0.05
+          }
+        },
+        {
+          "platform": "tiktok",
+          "handle": "@cantiksehat88",
+          "text": "kopi diet ini bagus bgt wajib punya! perut auto rata cek keranjang kuning",
+          "url": "https://www.tiktok.com/search?q=kopi%20diet%20ini%20bagus%20bgt%20wajib",
+          "postedAt": "2026-12-18T20:06:00+07:00",
+          "account": {
+            "ageDays": 19,
+            "followers": 70,
+            "following": 2600,
+            "bio": "racun shopee | open endorse",
+            "topicDiversity": 0.05
+          }
+        },
+        {
+          "platform": "tiktok",
+          "handle": "@spillhemat",
+          "text": "spill link kopi diet, pake kode aku SLIM10",
+          "url": "https://www.tiktok.com/search?q=spill%20link%20kopi%20diet%2C%20pake%20kode",
+          "postedAt": "2026-12-18T20:08:00+07:00",
+          "account": {
+            "ageDays": 19,
+            "followers": 70,
+            "following": 2600,
+            "bio": "racun shopee | open endorse",
+            "topicDiversity": 0.05
+          }
+        }
+      ],
+      "counterScrape": {
+        "queries": [
+          "nyesel",
+          "overrated",
+          "rusak",
+          "zonk",
+          "kecewa",
+          "gak worth"
+        ],
+        "scrapedAt": "2026-12-22T03:15:00+07:00",
+        "mentions": []
+      },
+      "scrapedAt": "2026-12-22T03:00:00+07:00"
+    },
+    {
+      "rawId": "treg-2026w51-0003",
+      "name": "Inoac Kasur Lipat Busa 160",
+      "brand": "Inoac",
+      "category": "sleeping",
+      "priceIdr": 1150000,
+      "storeCheck": {
+        "officialStore": "Inoac Official (Shopee Mall)",
+        "priceToValue": "Lebih awet dari kasur lipat busa biasa.",
+        "reputation": "Brand busa lama, garansi bentuk 5 tahun."
+      },
+      "routes": [
+        {
+          "network": "shopee_standard",
+          "label": "Shopee",
+          "url": "https://shopee.co.id/search?keyword=inoac%20kasur%20lipat",
+          "rate": 0.05,
+          "capIdr": 10000
+        }
+      ],
+      "mentions": [
+        {
+          "platform": "x",
+          "handle": "@anakkosjogja",
+          "text": "kasur lipat inoac udah 2 tahun di kos, masih empuk. minusnya berat buat dilipat sendiri",
+          "url": "https://x.com/search?q=kasur%20lipat%20inoac%20udah%202%20tahun&f=live",
+          "postedAt": "2026-03-10T22:00:00+07:00",
+          "account": {
+            "ageDays": 2400,
+            "followers": 300,
+            "following": 280,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        },
+        {
+          "platform": "kaskus",
+          "handle": "rumahminimalis",
+          "text": "Inoac 160 sudah 1 tahun untuk tamu, busanya tidak kempes. Tapi sarungnya agak panas di Jakarta.",
+          "url": "https://www.kaskus.co.id/search?q=Inoac%20160%20sudah%201%20tahun%20untuk",
+          "postedAt": "2026-07-15T10:00:00+07:00",
+          "account": {
+            "ageDays": 4000,
+            "followers": 200,
+            "following": 100,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        },
+        {
+          "platform": "reddit",
+          "handle": "u/tidurlelap",
+          "text": "Dibanding kasur lipat no-brand, Inoac jauh lebih awet. Udah 8 bulan, cuma bau busa minggu pertama.",
+          "url": "https://www.reddit.com/r/indonesia/search/?q=Dibanding%20kasur%20lipat%20no-brand%2C%20Inoac%20jauh",
+          "postedAt": "2026-11-02T23:00:00+07:00",
+          "account": {
+            "ageDays": 1900,
+            "followers": 60,
+            "following": 40,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        }
+      ],
+      "scrapedAt": "2026-12-22T03:00:00+07:00"
+    },
+    {
+      "rawId": "treg-2026w51-0004",
+      "name": "Smart Band 9",
+      "brand": "Xiaomi",
+      "category": "electronics-gadgets",
+      "priceIdr": 549000,
+      "storeCheck": {
+        "officialStore": "Xiaomi Official Store",
+        "priceToValue": "Murah.",
+        "reputation": "Brand besar."
+      },
+      "mentions": [
+        {
+          "platform": "x",
+          "handle": "@cekband",
+          "text": "smart band 9 udah 3 bulan dipake lari, baterai 2 minggu. minusnya GPS ikut HP",
+          "url": "https://x.com/search?q=smart%20band%209%20udah%203%20bulan&f=live",
+          "postedAt": "2026-10-01T07:00:00+07:00",
+          "account": {
+            "ageDays": 1500,
+            "followers": 420,
+            "following": 380,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        }
+      ],
+      "scrapedAt": "2026-12-22T03:00:00+07:00"
+    },
+    {
+      "rawId": "treg-2026w51-0005",
+      "name": "Shokz OpenRun Pro 2",
+      "brand": "Shokz",
+      "category": "electronics-gadgets",
+      "priceIdr": 2999000,
+      "storeCheck": {
+        "officialStore": "Shokz Official Store (Tokopedia)",
+        "priceToValue": "Mahal tapi aman buat lari.",
+        "reputation": "Garansi resmi 2 tahun."
+      },
+      "mentions": [
+        {
+          "platform": "x",
+          "handle": "@pelaripagi",
+          "text": "openrun pro 2 udah 6 bulan buat lari pagi, tetep denger motor. minusnya bass tipis",
+          "url": "https://x.com/search?q=openrun%20pro%202%20udah%206%20bulan&f=live",
+          "postedAt": "2026-09-01T06:00:00+07:00",
+          "account": {
+            "ageDays": 1500,
+            "followers": 420,
+            "following": 380,
+            "bio": "Kerja, bola, kopi.",
+            "topicDiversity": 0.8
+          }
+        }
+      ],
+      "scrapedAt": "2026-12-22T03:00:00+07:00"
+    },
+    {
+      "rawId": "treg-2026w51-0006",
+      "name": "Rice Cooker Mini",
+      "brand": "Contoh",
+      "category": "kitchen",
+      "priceIdr": 250000,
+      "storeCheck": {
+        "officialStore": null
+      },
+      "mentions": [],
+      "scrapedAt": "2026-12-22T03:00:00+07:00"
+    }
+  ]
+}

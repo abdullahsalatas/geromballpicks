@@ -1,0 +1,187 @@
+<!doctype html><html><head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F5F7;
+    color: #1D1D1F;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+  .card-white {
+    background: #FFFFFF;
+    border-radius: 26px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-dark {
+    background: #000000;
+    color: #FFFFFF;
+    border-radius: 26px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.16);
+  }
+  .glass-flap {
+    background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0.68) 100%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1.5px solid rgba(255,255,255,0.92);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 16px 36px rgba(0,0,0,0.18);
+  }
+</style>
+</head>
+<body style="width:1600px;height:1040px;padding:48px;display:flex;flex-direction:column;gap:28px;">
+  <!-- Top Header Bar with Liquid Glass GooeyNav -->
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:30px;height:30px;border-radius:8px;background:#1D1D1F;display:flex;align-items:center;justify-content:center;color:#FFF;font-weight:700;font-size:14px;" class="mono">G</div>
+      <div style="font-size:22px;font-weight:700;letter-spacing:-0.025em;">GEROMBALL Picks.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.8);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,0.95);border-radius:9999px;padding:5px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <div style="padding:7px 18px;border-radius:9999px;background:#0071E3;color:#FFF;font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(0,113,227,0.32);">Picks</div>
+      <div style="padding:7px 16px;border-radius:9999px;color:#424245;font-size:13px;font-weight:600;">Talent Lockers</div>
+      <div style="padding:7px 16px;border-radius:9999px;color:#424245;font-size:13px;font-weight:600;">Vouched by Indo</div>
+      <div style="padding:7px 16px;border-radius:9999px;color:#424245;font-size:13px;font-weight:600;">Anti-Buzzer</div>
+    </div>
+  </div>
+
+  <!-- Contrasting Bento Grid -->
+  <div style="display:flex;gap:24px;flex:1;">
+    <!-- HERO TILE (Left, Pure Black): Apple Liquid Glass TalentLockerFolder Fanning Out -->
+    <div class="card-dark" style="width:620px;padding:38px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-0.03em;">Intip isi lemari talent<br/><span style="color:#A1A1A6;">sekali hover.</span></div>
+      </div>
+
+      <!-- Liquid Glass Folder Composition -->
+      <div style="position:relative;width:100%;height:390px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:12px;">
+        <div style="position:absolute;left:28px;top:72px;width:146px;height:36px;border-radius:16px 16px 0 0;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.22);"></div>
+        <div style="position:absolute;left:0;top:98px;width:100%;height:286px;border-radius:26px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);"></div>
+        <!-- 3 Fanned Product Cards -->
+        <div style="position:absolute;left:34px;top:24px;width:168px;height:208px;border-radius:18px;overflow:hidden;border:3px solid #FFF;box-shadow:0 18px 36px rgba(0,0,0,0.45);transform:rotate(-11deg);">
+          <img src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=900&q=85" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <div style="position:absolute;left:188px;top:6px;width:176px;height:218px;border-radius:18px;overflow:hidden;border:3px solid #FFF;box-shadow:0 22px 44px rgba(0,0,0,0.52);z-index:2;">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=85" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <div style="position:absolute;right:34px;top:26px;width:168px;height:208px;border-radius:18px;overflow:hidden;border:3px solid #FFF;box-shadow:0 18px 36px rgba(0,0,0,0.45);transform:rotate(11deg);">
+          <img src="https://images.unsplash.com/photo-1608229751021-ed4bd8677753?auto=format&fit=crop&w=900&q=85" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <!-- Frosted Apple Liquid Glass Front Lip -->
+        <div class="glass-flap" style="position:relative;z-index:4;width:100%;height:178px;border-radius:26px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=85" style="width:46px;height:46px;border-radius:9999px;object-fit:cover;border:2.5px solid #FFF;box-shadow:0 4px 12px rgba(0,0,0,0.15);" />
+              <div>
+                <div style="font-size:20px;font-weight:700;color:#1D1D1F;letter-spacing:-0.02em;">Ole Alatas</div>
+                <div style="font-size:13px;color:#424245;">Matchday &amp; Everyday Carry</div>
+              </div>
+            </div>
+            <div class="mono" style="background:#0071E3;color:#FFF;font-size:12px;font-weight:700;padding:6px 14px;border-radius:9999px;">14 picks</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;background:rgba(255,255,255,0.68);border-radius:14px;padding:10px 14px;">
+            <span style="font-size:12px;font-weight:700;color:#0066CC;">Buka Locker ›</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;">
+        <span style="font-size:13px;color:#A1A1A6;">Seiko SRPD55, Pitch Boy, NB 550</span>
+        
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN (2 rows) -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px;">
+      <!-- Top Row: Stat Tile + AnimatedCounter Budget Slider Tile -->
+      <div style="display:flex;gap:24px;height:320px;">
+        <!-- Big-Type Stat Tile -->
+        <div class="card-white" style="width:360px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="mono" style="font-size:74px;line-height:1;font-weight:700;letter-spacing:-0.04em;color:#1D1D1F;">1.842</div>
+            <div style="font-size:16px;font-weight:600;color:#6E6E73;margin-top:10px;">Akun organik Indonesia lolos 4-stage filter anti-buzzer.</div>
+          </div>
+        </div>
+
+        <!-- AnimatedCounter Budget Slider Tile (1 single control cropped large!) -->
+        <div class="card-white" style="flex:1;padding:34px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:15px;font-weight:700;color:#1D1D1F;">Budget Max</span>
+            <span style="font-size:12px;font-weight:700;color:#1B7F4B;background:#EAF6EF;padding:5px 12px;border-radius:9999px;">24 barang cocok</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div>
+                <div class="mono" style="font-size:48px;line-height:1.05;font-weight:700;letter-spacing:-0.03em;color:#0071E3;">Rp 1.500.000</div>
+            </div>
+            <div style="position:relative;width:100%;height:12px;border-radius:9999px;background:#E5E5EA;display:flex;align-items:center;">
+              <div style="width:56%;height:12px;border-radius:9999px;background:#0071E3;"></div>
+              <div style="width:30px;height:30px;border-radius:9999px;background:#FFF;border:3.5px solid #0071E3;box-shadow:0 4px 14px rgba(0,113,227,0.35);margin-left:-15px;"></div>
+            </div>
+            <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:#86868B;">
+              <span>Rp 100.000</span><span>Rp 1.500.000</span><span>Rp 3.000.000+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Anti-Buzzer Quarantine vs Verified + Route Optimizer Winner -->
+      <div class="card-white" style="flex:1;padding:34px;display:flex;gap:28px;">
+        <!-- Left: Anti-Buzzer Gate -->
+        <div style="flex:1.15;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#BF4800;">4-STAGE ANTI-BUZZER GATE</span>
+            <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;margin-top:6px;">Buzzer masuk karantina. <span style="color:#6E6E73;">Review asli tayang.</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:#1D1D1F;color:#FFF;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:10px;font-weight:700;color:#FF6961;background:rgba(255,105,97,0.18);padding:3px 9px;border-radius:9999px;">QUARANTINED · BUZZER BURST</span>
+                <span class="mono" style="font-size:11px;color:#A1A1A6;">14 reply identik / 6m</span>
+              </div>
+              <div style="font-size:13px;color:#D1D1D6;">“Asli kak ini bagus banget ga nyesel beli cek keranjang kuning!!” — @promo_88</div>
+            </div>
+            <div style="background:#EAF6EF;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:10px;font-weight:700;color:#1B7F4B;">✓ VERIFIED · 4 ORGANIC ACCOUNTS</span>
+                <span class="mono" style="font-size:11px;font-weight:700;color:#1B7F4B;">SCORE 94/100</span>
+              </div>
+              <div style="font-size:13px;color:#1D1D1F;font-weight:500;">“SRPD55 udah 2 tahun kebentur meja masih akurat. Bezel baret tipis, tapi worth.”</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Route Optimizer Mini Bar Stack -->
+        <div style="flex:0.85;background:#F5F5F7;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="mono" style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#1B7F4B;">ROUTE OPTIMIZER · PAYOUT/ORDER</span>
+            <div class="mono" style="font-size:32px;font-weight:700;color:#1B7F4B;margin-top:4px;">Rp 483.000</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;">
+                <span>TikTok Shop (14% Uncapped)</span><span class="mono" style="color:#1B7F4B;">Rp 483K</span>
+              </div>
+              <div style="height:8px;border-radius:9999px;background:#DDEEE4;"><div style="width:92%;height:8px;border-radius:9999px;background:#1B7F4B;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:5px;">
+                <span>Tokopedia <span class="mono" style="color:#B25E09;font-size:10px;">CAP TRAP</span></span><span class="mono" style="color:#B25E09;">Rp 20K</span>
+              </div>
+              <div style="height:8px;border-radius:9999px;background:#F5E6CE;"><div style="width:9%;height:8px;border-radius:9999px;background:#B25E09;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:5px;">
+                <span>Shopee Std <span class="mono" style="color:#B25E09;font-size:10px;">CAP TRAP</span></span><span class="mono" style="color:#B25E09;">Rp 10K</span>
+              </div>
+              <div style="height:8px;border-radius:9999px;background:#F5E6CE;"><div style="width:4%;height:8px;border-radius:9999px;background:#B25E09;"></div></div>
+            </div>
+          </div>
+          <div class="mono" style="font-size:11px;font-weight:700;color:#1D1D1F;">+Rp 473.000/order vs Shopee Std (48.3×)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body></html>

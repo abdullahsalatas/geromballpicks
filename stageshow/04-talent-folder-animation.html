@@ -1,0 +1,176 @@
+<!doctype html><html><head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F5F7; color: #1D1D1F; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+  .glass-flap {
+    background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.74) 100%);
+    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1.5px solid rgba(255,255,255,0.92);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 16px 36px rgba(0,0,0,0.18);
+  }
+  .cursor { position: absolute; width: 28px; height: 28px; z-index: 50; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28)); }
+  .folder { position: relative; height: 250px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .f-tab { position: absolute; left: 18px; top: 48px; width: 110px; height: 28px; border-radius: 12px 12px 0 0; background: #E4E4EA; border: 1px solid rgba(255,255,255,0.85); }
+  .f-back { position: absolute; left: 0; top: 68px; width: 100%; height: 182px; border-radius: 24px; background: #E7E7EC; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  .f-card { position: absolute; border-radius: 14px; border: 2.5px solid #FFF; object-fit: cover; box-shadow: 0 12px 24px rgba(0,0,0,0.16); }
+  .f-flap { position: relative; z-index: 4; width: 100%; height: 124px; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .f-user { display: flex; align-items: center; gap: 11px; }
+  .f-user img { width: 40px; height: 40px; border-radius: 9999px; object-fit: cover; border: 2px solid #FFF; }
+  .f-name { font-size: 17px; font-weight: 700; }
+  .f-role { font-size: 12.5px; color: #6E6E73; margin-top: 1px; }
+  .f-pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 9999px; background: #F2F2F7; color: #424245; }
+</style>
+</head>
+<body style="width:1280px;height:760px;position:relative;">
+  <!-- Top Liquid Glass nav -->
+  <div style="height:72px;padding:0 56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.05);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;border-radius:8px;background:#1D1D1F;color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;" class="mono">G</div>
+      <span style="font-size:18px;font-weight:700;letter-spacing:-0.02em;">GEROMBALL Picks</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.84);backdrop-filter:blur(18px);border:1.5px solid #FFF;border-radius:9999px;padding:5px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <div style="padding:7px 18px;border-radius:9999px;font-size:13px;font-weight:600;background:#0071E3;color:#FFF;box-shadow:0 2px 10px rgba(0,113,227,0.32);">Picks</div>
+      <div style="padding:7px 16px;border-radius:9999px;font-size:13px;font-weight:600;color:#424245;">Talent Lockers</div>
+      <div style="padding:7px 16px;border-radius:9999px;font-size:13px;font-weight:600;color:#424245;">Vouched by Indo</div>
+      <div style="padding:7px 16px;border-radius:9999px;font-size:13px;font-weight:600;color:#424245;">Anti-Buzzer</div>
+    </div>
+    <div style="background:#FFF;border:1px solid rgba(0,0,0,0.07);border-radius:9999px;padding:8px 14px;font-size:12.5px;color:#86868B;width:150px;">🔍 Cari produk...</div>
+  </div>
+
+  <!-- Beat 1: Hero + storefront Budget Slider (top section of the main storefront) -->
+  <div style="padding:30px 56px 26px;display:flex;justify-content:space-between;align-items:center;gap:48px;">
+    <div>
+      <div style="font-size:38px;font-weight:700;line-height:1.15;letter-spacing:-0.03em;">Picks. <span style="color:#6E6E73;">Barang yang beneran<br/>dipake talent &amp; warganet.</span></div>
+      <div style="font-size:15px;font-weight:500;color:#424245;margin-top:10px;">Kurasi talent GEROMBALL &amp; komunitas Indo, diranking dari vouch asli dan upvote pembaca.</div>
+    </div>
+    <div style="width:380px;flex-shrink:0;background:#FFF;border-radius:22px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 24px rgba(0,0,0,0.05);padding:18px 22px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+        <span style="font-size:13px;font-weight:600;color:#6E6E73;">Budget Max</span>
+        <span id="budgetVal" class="mono" style="font-size:22px;font-weight:700;color:#0071E3;letter-spacing:-0.02em;">Rp 250.000</span>
+      </div>
+      <div style="position:relative;width:100%;height:8px;border-radius:9999px;background:#E5E5EA;display:flex;align-items:center;">
+        <div id="sliderFill" style="width:12%;height:8px;border-radius:9999px;background:#0071E3;"></div>
+        <div id="sliderThumb" style="width:22px;height:22px;border-radius:9999px;background:#FFF;border:3px solid #0071E3;box-shadow:0 4px 12px rgba(0,113,227,0.35);margin-left:-11px;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#86868B;margin-top:12px;"><span>Rp 100.000</span><span>Rp 3.000.000+</span></div>
+    </div>
+  </div>
+
+  <!-- Beat 2: Talent Glossary -->
+  <div style="padding:0 56px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+      <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em;">Talent Glossary<span style="color:#6E6E73;font-weight:500;font-size:15px;margin-left:8px;">Hover folder buat intip isi locker mereka.</span></div>
+      <div style="font-size:14px;font-weight:600;color:#0066CC;">Lihat semua 9 Talent ›</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:10px;">
+      <div class="folder">
+        <div class="f-tab" style="top:30px;"></div>
+        <div class="f-back" style="top:50px;height:200px;"></div>
+        <img id="pLeft" class="f-card" src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=500&q=85" style="left:128px;top:66px;width:104px;height:126px;transform-origin:bottom center;" />
+        <img id="pMid" class="f-card" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=500&q=85" style="left:126px;top:62px;width:108px;height:130px;z-index:2;transform-origin:bottom center;" />
+        <img id="pRight" class="f-card" src="https://images.unsplash.com/photo-1608229751021-ed4bd8677753?auto=format&fit=crop&w=500&q=85" style="left:128px;top:66px;width:104px;height:126px;transform-origin:bottom center;" />
+        <div class="f-flap glass-flap">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Ole Alatas</div><div class="f-role">Wellness, EDC &amp; Fit</div></div></div>
+            <div id="pickPill" class="f-pill mono" style="background:#1D1D1F;color:#FFF;">14 picks</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;font-size:13px;font-weight:600;"><span style="color:#0066CC;">Buka Locker &rarr;</span></div>
+        </div>
+      </div>
+      <div class="folder">
+        <div class="f-tab"></div><div class="f-back"></div>
+        <img class="f-card" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=85" style="left:66px;top:58px;width:84px;height:96px;transform:rotate(-4deg);" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=85" style="left:142px;top:54px;width:86px;height:98px;z-index:2;" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=85" style="left:220px;top:58px;width:84px;height:96px;transform:rotate(4deg);" />
+        <div class="f-flap glass-flap">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Hanif Thamrin</div><div class="f-role">Travel, Sleep &amp; Gear</div></div></div>
+            <div class="f-pill mono">11 picks</div>
+          </div>
+          <div></div>
+        </div>
+      </div>
+      <div class="folder">
+        <div class="f-tab"></div><div class="f-back"></div>
+        <img class="f-card" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=85" style="left:66px;top:58px;width:84px;height:96px;transform:rotate(-4deg);" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=85" style="left:142px;top:54px;width:86px;height:98px;z-index:2;" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=500&q=85" style="left:220px;top:58px;width:84px;height:96px;transform:rotate(4deg);" />
+        <div class="f-flap glass-flap">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Basya</div><div class="f-role">Electronics &amp; Audio</div></div></div>
+            <div class="f-pill mono">9 picks</div>
+          </div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg id="cursor" class="cursor" viewBox="0 0 28 28" fill="none">
+    <path d="M5 3L23 14.5L14.5 16.5L11 24.5L5 3Z" fill="#1D1D1F" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+
+  <script>
+    function easeOutCubic(x){ return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+    function easeInOutCubic(x){ const c = Math.max(0, Math.min(1, x)); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c + 2, 3)/2; }
+    function fmtRp(n){ return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+    window.__setT = function(t) {
+      let fan = 0;
+      if (t < 0.12) fan = 0;
+      else if (t < 0.26) fan = easeOutCubic((t - 0.12) / 0.14);
+      else if (t < 0.46) fan = 1;
+      else if (t < 0.58) fan = 1 - easeOutCubic((t - 0.46) / 0.12);
+      else fan = 0;
+
+      const pL = document.getElementById('pLeft');
+      const pM = document.getElementById('pMid');
+      const pR = document.getElementById('pRight');
+      const pill = document.getElementById('pickPill');
+      pL.style.transform = 'translate(' + (-104 * fan) + 'px,' + (-50 * fan) + 'px) rotate(' + (-10 * fan) + 'deg)';
+      pM.style.transform = 'translate(0px,' + (-62 * fan) + 'px) scale(' + (1 + 0.035 * fan) + ')';
+      pR.style.transform = 'translate(' + (104 * fan) + 'px,' + (-50 * fan) + 'px) rotate(' + (10 * fan) + 'deg)';
+      pill.style.background = fan > 0.35 ? '#0071E3' : '#1D1D1F';
+
+      let slide = 0;
+      if (t < 0.62) slide = 0;
+      else if (t < 0.86) slide = easeOutCubic((t - 0.62) / 0.24);
+      else if (t < 0.93) slide = 1;
+      else slide = 1 - easeOutCubic((t - 0.93) / 0.07);
+
+      const budget = 250000 + slide * 1250000;
+      const fillPct = 12 + slide * 56;
+      document.getElementById('budgetVal').textContent = fmtRp(budget);
+      document.getElementById('sliderFill').style.width = fillPct + '%';
+
+      // cursor: rest -> Ole folder, hover, -> hero budget thumb, drag, -> rest
+      const rest = [150, 735], ole = [262, 520];
+      const track = document.querySelector('#sliderThumb').getBoundingClientRect();
+      const thumb = [track.left + track.width / 2 - 4, track.top + track.height / 2 - 2];
+      let cx, cy;
+      if (t < 0.14) {
+        const p = easeInOutCubic(t / 0.14);
+        cx = rest[0] + (ole[0] - rest[0]) * p; cy = rest[1] + (ole[1] - rest[1]) * p;
+      } else if (t < 0.46) {
+        cx = ole[0]; cy = ole[1];
+      } else if (t < 0.62) {
+        const p = easeInOutCubic((t - 0.46) / 0.16);
+        cx = ole[0] + (thumb[0] - ole[0]) * p; cy = ole[1] + (thumb[1] - ole[1]) * p;
+      } else if (t < 0.93) {
+        cx = thumb[0]; cy = thumb[1];
+      } else {
+        const p = easeInOutCubic((t - 0.93) / 0.07);
+        cx = thumb[0] + (rest[0] - thumb[0]) * p; cy = thumb[1] + (rest[1] - thumb[1]) * p;
+      }
+      const cur = document.getElementById('cursor');
+      cur.style.left = cx + 'px';
+      cur.style.top = cy + 'px';
+    };
+    window.__setT(0.35);
+  </script>
+</body></html>

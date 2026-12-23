@@ -1,0 +1,260 @@
+<!doctype html><html><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1440px; font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: #F5F5F7; color: #1D1D1F; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+
+  .hero-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(600px 420px at 18% 10%, rgba(191,221,253,0.65) 0%, rgba(220,235,255,0.24) 50%, rgba(245,245,247,0) 78%),
+      radial-gradient(500px 380px at 88% 40%, rgba(191,221,253,0.45) 0%, rgba(245,245,247,0) 78%),
+      linear-gradient(180deg, #F7F9FC 0%, #F5F5F7 100%);
+    padding-bottom: 34px;
+  }
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+
+  .nav { height: 76px; padding: 0 100px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: #1D1D1F; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .gooey { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.78); backdrop-filter: blur(20px); border: 1.5px solid rgba(255,255,255,0.95); border-radius: 9999px; padding: 4px; box-shadow: 0 6px 22px rgba(0,0,0,0.06); }
+  .gooey-item { padding: 8px 18px; border-radius: 9999px; font-size: 13.5px; font-weight: 600; color: #424245; }
+  .gooey-item.active { background: #0071E3; color: #FFF; box-shadow: 0 3px 10px rgba(0,113,227,0.28); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 9999px; border: 1px solid rgba(29,29,31,0.22); background: rgba(255,255,255,0.65); font-size: 13px; font-weight: 600; color: #1D1D1F; }
+
+  .locker-hero { padding: 20px 100px 0; }
+  .breadcrumb { font-size: 13px; font-weight: 600; color: #0066CC; margin-bottom: 18px; }
+  .locker-grid { display: grid; grid-template-columns: 1fr 372px; gap: 24px; align-items: stretch; }
+
+  .profile-card {
+    background: #FFF;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+  .p-avatar { width: 108px; height: 108px; border-radius: 24px; object-fit: cover; border: 3px solid #FFF; box-shadow: 0 10px 24px rgba(0,0,0,0.12); flex-shrink: 0; }
+  .p-name { font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 8px; }
+  .p-bio { font-size: 15px; line-height: 1.5; color: #424245; max-width: 560px; margin-bottom: 16px; }
+  .p-tags { display: flex; align-items: center; gap: 8px; }
+  .p-tag { padding: 5px 12px; border-radius: 9999px; background: #F5F5F7; font-size: 12px; font-weight: 600; color: #424245; }
+  .p-tag.hi { background: #EAF3FF; color: #0071E3; }
+
+  .bento-blue {
+    background: linear-gradient(155deg, #0A7BF0 0%, #0071E3 58%, #005EC4 100%);
+    color: #FFF;
+    border-radius: 24px;
+    padding: 22px 24px 20px;
+    box-shadow: 0 14px 36px rgba(0,113,227,0.24);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bento-pill { display: inline-flex; align-self: flex-start; background: #FFF; color: #1D1D1F; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; }
+  .bento-counter { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 14px 0 12px; }
+  .blue-track { width: 100%; height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.28); display: flex; align-items: center; }
+  .blue-fill { width: 52%; height: 6px; border-radius: 9999px; background: #FFF; }
+  .blue-thumb { width: 18px; height: 18px; border-radius: 9999px; background: #FFF; border: 3px solid #0071E3; margin-left: -9px; box-shadow: 0 2px 10px rgba(0,0,0,0.24); }
+  .blue-scale { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 8px; }
+  .blue-foot { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.92); margin-top: 10px; }
+
+  .wrap { padding: 24px 100px 44px; }
+  .filter-bar { background: #FFF; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 6px 24px rgba(0,0,0,0.05); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .cats { display: flex; align-items: center; gap: 8px; }
+  .cat { padding: 7px 16px; border-radius: 9999px; font-size: 13px; font-weight: 600; background: #F5F5F7; color: #424245; }
+  .cat.active { background: #1D1D1F; color: #FFF; }
+
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .sec-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .sec-title span { color: #6E6E73; font-weight: 500; font-size: 15px; margin-left: 8px; }
+
+  .rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .row { background: #FFF; border-radius: 18px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 10px rgba(0,0,0,0.03); padding: 14px 18px; display: flex; align-items: center; gap: 16px; }
+  .row-top { border: 1.5px solid rgba(0,113,227,0.22); box-shadow: 0 8px 24px rgba(0,0,0,0.055); }
+  .rank-col { width: 46px; text-align: center; flex-shrink: 0; }
+  .rank-num { font-size: 17px; font-weight: 700; color: #6E6E73; }
+  .rank-num.rank-1 { font-size: 20px; color: #1D1D1F; }
+  .thumb { width: 82px; height: 82px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(0,0,0,0.07); flex-shrink: 0; }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .info-head { display: flex; align-items: center; gap: 8px; }
+  .prod-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
+  .pill-cat { background: #F2F2F7; color: #424245; border-radius: 9999px; padding: 3px 9px; font-size: 11px; font-weight: 600; }
+  .vouch { font-size: 13.5px; color: #424245; line-height: 1.45; }
+  .actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .upvote { display: flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9999px; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.07); font-size: 12.5px; font-weight: 700; color: #1D1D1F; }
+  .upvote.upvoted { background: #EAF3FF; border-color: rgba(0,113,227,0.35); color: #0071E3; }
+  .price { width: 114px; text-align: right; font-size: 15px; font-weight: 700; }
+  .buy-btn { background: #0071E3; color: #FFF; font-size: 13px; font-weight: 600; padding: 9px 22px; border-radius: 9999px; }
+
+  .other-talents { display: flex; align-items: center; justify-content: space-between; background: #FFF; border-radius: 20px; padding: 18px 24px; border: 1px solid rgba(0,0,0,0.05); }
+  .ot-list { display: flex; align-items: center; gap: 12px; }
+  .ot-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 9999px; background: #F5F5F7; font-size: 13px; font-weight: 600; color: #1D1D1F; }
+  .ot-chip img { width: 26px; height: 26px; border-radius: 9999px; object-fit: cover; }
+</style></head>
+<body>
+  <div class="hero-stage">
+    <div class="hero-inner">
+      <div class="nav">
+        <div class="brand"><div class="logo mono">G</div>GEROMBALL Picks</div>
+        <div class="gooey">
+          <div class="gooey-item">Picks</div>
+          <div class="gooey-item active">Talent Lockers</div>
+          <div class="gooey-item">Anti-Buzzer</div>
+        </div>
+        <div class="nav-cta">Cari produk ↗</div>
+      </div>
+
+      <div class="locker-hero">
+        <div class="breadcrumb">← Kembali ke Semua Talent</div>
+        <div class="locker-grid">
+          <div class="profile-card">
+            <img class="p-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" />
+            <div>
+              <h1 class="p-name">Ole Alatas</h1>
+              <div class="p-bio">Barang harian yang beneran gue pake buat latihan, syuting GEROMBALL, dan aktivitas di Jakarta. Kalau udah gak gue pake, langsung gue turunin dari sini.</div>
+              <div class="p-tags">
+                <span class="p-tag hi mono">14 picks</span>
+                <span class="p-tag">Wellness</span>
+                <span class="p-tag">Fashion</span>
+                <span class="p-tag">Electronics &amp; Gadgets</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-blue">
+            <div class="bento-pill">Filter Budget Locker</div>
+            <div>
+              <div class="bento-counter mono">Rp 1.000.000</div>
+              <div class="blue-track"><div class="blue-fill"></div><div class="blue-thumb"></div></div>
+              <div class="blue-scale mono"><span>Rp 100K</span><span>Rp 5Jt+</span></div>
+            </div>
+            <div class="blue-foot">10 dari 14 barang Ole masuk budget lo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="filter-bar">
+      <div class="cats">
+        <div class="cat active">Semua</div>
+        <div class="cat">Wellness</div>
+        <div class="cat">Fashion</div>
+        <div class="cat">Electronics &amp; Gadgets</div>
+      </div>
+      <div style="font-size:12.5px;color:#86868B;font-weight:500;">Diurutkan dari favorit pembaca</div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">Isi Locker Ole<span>Kenapa gue pake tiap barang di bawah ini.</span></div>
+    </div>
+
+    <div class="rows">
+      
+      <div class="row row-top">
+        <div class="rank-col"><div class="rank-num mono rank-1">#1</div></div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Hydro Flask Wide Mouth 32oz</span>
+            <span class="pill-cat">Wellness</span>
+          </div>
+          <div class="vouch">“Gue bawa tiap latihan & syuting. Es batu tahan 24 jam penuh di panasnya Jakarta dan gak pernah bocor di tas.”</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono upvoted"><span>▲</span><span>248</span></div>
+          <div class="price mono">Rp 649.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col"><div class="rank-num mono ">#2</div></div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Pitch Boy Matchday Capsule Tee</span>
+            <span class="pill-cat">Fashion</span>
+          </div>
+          <div class="vouch">“Kaos yang paling sering gue pake di 6 episode terakhir. Bahan heavyweight tapi tetep adem, jatohnya rapi di bahu.”</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono "><span>▲</span><span>231</span></div>
+          <div class="price mono">Rp 389.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col"><div class="rank-num mono ">#3</div></div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Seiko 5 Sports SRPD55 Automatic</span>
+            <span class="pill-cat">Fashion</span>
+          </div>
+          <div class="vouch">“Daily beater gue 3 tahun tanpa drama. Masuk buat kaos santai sampe kemeja meeting.”</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono "><span>▲</span><span>168</span></div>
+          <div class="price mono">Rp 3.450.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col"><div class="rank-num mono ">#4</div></div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Ortuseight Hyperblast 2.0</span>
+            <span class="pill-cat">Wellness</span>
+          </div>
+          <div class="vouch">“Sepatu lari lokal yang beneran kepake buat easy run 5–10K. Cushion empuk, gak bikin telapak cepet pegel.”</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono "><span>▲</span><span>152</span></div>
+          <div class="price mono">Rp 699.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col"><div class="rank-num mono ">#5</div></div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Bellroy Transit Workpack 20L</span>
+            <span class="pill-cat">Electronics & Gadgets</span>
+          </div>
+          <div class="vouch">“Tas harian gue buat bawa laptop & gear syuting. Kompartemen rapi, bahu gak pegel meski penuh seharian.”</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono "><span>▲</span><span>134</span></div>
+          <div class="price mono">Rp 2.950.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="other-talents">
+      <div style="font-size:14px;font-weight:700;">Intip locker talent lain</div>
+      <div class="ot-list">
+        <div class="ot-chip"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85" />Hanif Thamrin</div>
+        <div class="ot-chip"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85" />Basya</div>
+        <div class="ot-chip"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=85" />Karim Nasar</div>
+        <div style="font-size:13px;font-weight:600;color:#0066CC;margin-left:6px;">Semua 9 Talent ›</div>
+      </div>
+    </div>
+  </div>
+</body></html>

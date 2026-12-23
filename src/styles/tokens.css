@@ -1,0 +1,104 @@
+/*
+ * GEROMBALL Picks — semantic design tokens.
+ * Source of truth: DESIGN_SYSTEM.md §0A (Dark Mode + Green accent, locked 23 Dec 2026)
+ * plus the micro-craft tokens from §2 (radius, focus, motion). Components consume these
+ * through Tailwind @theme utilities (bg-card, text-ink-2, …) or var(--token) — never raw hex.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --surface-canvas: #09090b;
+  --surface-card: #141417;
+  --surface-card-raised: #1c1c1e;
+  --surface-subtle: #1c1c1e;
+  --surface-well: #232327;
+  --folder-tab: #26262b;
+  --folder-back: #1e1e22;
+  --folder-card-edge: #2a2a2f;
+  --border-specular: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Dark Liquid Glass */
+  --glass-bg: rgba(26, 26, 30, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-soft: rgba(26, 26, 30, 0.6);
+  --shadow-glass: 0 1px 0 var(--glass-edge) inset, 0 10px 28px rgba(0, 0, 0, 0.5);
+  /* Mega-menu dropdown panel + floating testimony card (denser frost than the nav shell) */
+  --glass-panel: rgba(20, 20, 24, 0.92);
+  --glass-panel-border: rgba(255, 255, 255, 0.12);
+  --shadow-panel: 0 1px 0 var(--glass-edge) inset, 0 24px 60px rgba(0, 0, 0, 0.55);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-float: rgba(22, 22, 26, 0.95);
+  --shadow-float-card: 0 1px 0 var(--glass-edge) inset, 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+
+  /* Ink */
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --ink-inverse: #09090b;
+
+  /* Green accent */
+  --accent: #22c55e;
+  --accent-bright: #30d158;
+  --accent-link: #4ade80;
+  --accent-ink: #052e16;
+  --accent-ink-soft: rgba(5, 46, 22, 0.78);
+  --accent-ink-track: rgba(5, 46, 22, 0.22);
+  --accent-on-ink: #dcfce7;
+  --accent-thumb: #f0fdf4;
+  --accent-deep: #064e3b;
+  --accent-shade: #1db954;
+  --accent-tint: rgba(48, 209, 88, 0.14);
+  --accent-tint-border: rgba(48, 209, 88, 0.38);
+  --accent-rank-border: rgba(48, 209, 88, 0.3);
+  --accent-glow: rgba(48, 209, 88, 0.28);
+
+  /* Semantic states (/about + /admin) */
+  --accent-verified: #30d158;
+  --accent-verified-soft: rgba(48, 209, 88, 0.14);
+  --accent-captrap: #f5a524;
+  --accent-captrap-soft: rgba(245, 165, 36, 0.14);
+  --accent-quarantine: #ff453a;
+  --accent-quarantine-soft: rgba(255, 69, 58, 0.14);
+
+  /* Elevation */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-row: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-row-top: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 12px 32px rgba(34, 197, 94, 0.22);
+  --shadow-float: 0 0 0 1px var(--border-specular), 0 24px 64px rgba(0, 0, 0, 0.6);
+  --outline-image: rgba(255, 255, 255, 0.08);
+  --scrim: rgba(0, 0, 0, 0.62);
+
+  /* Hero backdrop (CSS fallback when WebGL is unavailable / before first frame) */
+  --hero-fallback:
+    radial-gradient(640px 460px at 20% 0%, rgba(34, 197, 94, 0.2) 0%, rgba(6, 78, 59, 0.3) 42%, rgba(9, 9, 11, 0) 76%),
+    radial-gradient(580px 440px at 90% 56%, rgba(6, 78, 59, 0.46) 0%, rgba(6, 78, 59, 0.14) 48%, rgba(9, 9, 11, 0) 78%),
+    linear-gradient(180deg, #0a0e0c 0%, #09090b 100%);
+  --budget-gradient: linear-gradient(155deg, #4ade80 0%, #22c55e 52%, #1db954 100%);
+  --photo-ring-gradient: linear-gradient(135deg, rgba(48, 209, 88, 0.55) 0%, #064e3b 100%);
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--accent-link);
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-row: 18px;
+  --radius-xl: 20px;
+  --radius-bento: 24px;
+
+  /* Motion (Emil) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-hover: 150ms;
+  --dur-menu-in: 200ms;
+  --dur-menu-out: 150ms;
+  --dur-overlay: 260ms;
+  --dur-fan: 240ms;
+}

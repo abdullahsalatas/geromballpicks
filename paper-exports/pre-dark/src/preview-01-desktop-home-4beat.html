@@ -1,0 +1,653 @@
+<!doctype html><html><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1440px; font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: #F5F5F7; color: #1D1D1F; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+
+  /* GrainGradient Apple-tinted Hero Canvas */
+  .hero-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(620px 440px at 22% 8%, rgba(191,221,253,0.68) 0%, rgba(220,235,255,0.28) 48%, rgba(245,245,247,0) 78%),
+      radial-gradient(560px 420px at 88% 48%, rgba(191,221,253,0.52) 0%, rgba(220,235,255,0.22) 50%, rgba(245,245,247,0) 80%),
+      linear-gradient(180deg, #F7F9FC 0%, #F5F5F7 100%);
+    padding-bottom: 40px;
+  }
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+
+  /* Top Nav — Simplified 3-item Liquid Glass GooeyNav */
+  .nav { height: 76px; padding: 0 100px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: #1D1D1F; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: #1D1D1F; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .gooey { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.78); backdrop-filter: blur(20px); border: 1.5px solid rgba(255,255,255,0.95); border-radius: 9999px; padding: 4px; box-shadow: 0 6px 22px rgba(0,0,0,0.06); }
+  .gooey-item { padding: 8px 18px; border-radius: 9999px; font-size: 13.5px; font-weight: 600; color: #424245; }
+  .gooey-item.active { background: #0071E3; color: #FFF; box-shadow: 0 3px 10px rgba(0,113,227,0.28); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 9999px; border: 1px solid rgba(29,29,31,0.22); background: rgba(255,255,255,0.65); font-size: 13px; font-weight: 600; color: #1D1D1F; }
+
+  /* Mentormind Editorial Hero */
+  .hero { padding: 26px 100px 0; }
+  .hero-headline {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.036em;
+    color: #1D1D1F;
+    margin-bottom: 34px;
+  }
+  .h-line { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .h-thumbs { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; transform: translateY(-2px); }
+  .h-thumb-wrap {
+    width: 66px;
+    height: 76px;
+    border-radius: 14px;
+    padding: 3px;
+    background: #FFF;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+    position: relative;
+    display: inline-flex;
+  }
+  .h-thumb-wrap.t1 { box-shadow: -4px 6px 20px rgba(0,113,227,0.20), 0 8px 18px rgba(0,0,0,0.08); border: 2px solid #BFDDFD; transform: rotate(-2.5deg); }
+  .h-thumb-wrap.t2 { box-shadow: 4px 6px 20px rgba(29,29,31,0.14), 0 8px 18px rgba(0,0,0,0.08); border: 2px solid #DCEBFF; transform: rotate(2deg); }
+  .h-thumb-wrap img { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
+
+  /* 3-Column Sub-row */
+  .hero-subrow {
+    display: grid;
+    grid-template-columns: 230px 1fr auto;
+    align-items: center;
+    gap: 44px;
+    margin-bottom: 36px;
+  }
+  .hero-anchor { font-size: 15px; font-weight: 600; line-height: 1.4; color: #1D1D1F; letter-spacing: -0.01em; }
+  .hero-anchor span { display: block; color: #6E6E73; font-weight: 500; }
+  .hero-copy { font-size: 15px; font-weight: 500; line-height: 1.5; color: #424245; max-width: 440px; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0071E3;
+    color: #FFF;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 9999px;
+    box-shadow: 0 8px 22px rgba(0,113,227,0.28);
+  }
+
+  /* 2-Card Bottom Hero Bento Row */
+  .hero-bento {
+    display: grid;
+    grid-template-columns: 372px 1fr;
+    gap: 20px;
+  }
+  .bento-blue {
+    background: linear-gradient(155deg, #0A7BF0 0%, #0071E3 58%, #005EC4 100%);
+    color: #FFF;
+    border-radius: 24px;
+    padding: 24px 26px 22px;
+    box-shadow: 0 14px 36px rgba(0,113,227,0.24);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 224px;
+  }
+  .bento-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    background: #FFF;
+    color: #1D1D1F;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .bento-counter {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 18px 0 14px;
+  }
+  .blue-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.28);
+    display: flex;
+    align-items: center;
+  }
+  .blue-fill {
+    width: 60%;
+    height: 6px;
+    border-radius: 9999px;
+    background: #FFF;
+  }
+  .blue-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #FFF;
+    border: 3px solid #0071E3;
+    margin-left: -9px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.24);
+  }
+  .blue-scale { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 8px; }
+  .blue-foot { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.92); margin-top: 12px; }
+
+  .bento-white {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px 30px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.04);
+    display: grid;
+    grid-template-columns: 220px 1px 1fr 1px 1fr;
+    align-items: center;
+    gap: 28px;
+    min-height: 224px;
+  }
+  .bw-div { width: 1px; height: 148px; background: rgba(0,0,0,0.08); }
+  .bw-preview { display: flex; flex-direction: column; gap: 12px; }
+  .bw-photo-wrap {
+    width: 108px;
+    height: 108px;
+    border-radius: 18px;
+    padding: 4px;
+    background: linear-gradient(135deg, #DCEBFF 0%, #BFDDFD 100%);
+    box-shadow: 0 8px 20px rgba(0,113,227,0.12);
+  }
+  .bw-photo-wrap img { width: 100%; height: 100%; border-radius: 14px; object-fit: cover; }
+  .bw-caption { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #1D1D1F; }
+  .bw-stat { display: flex; flex-direction: column; justify-content: space-between; height: 152px; }
+  .bw-num { font-size: 46px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #1D1D1F; }
+  .bw-label { font-size: 13.5px; font-weight: 500; color: #6E6E73; margin-top: 8px; line-height: 1.4; }
+  .avatar-stack { display: flex; align-items: center; }
+  .avatar-stack img, .avatar-more {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 2.5px solid #FFF;
+    margin-left: -8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .avatar-stack img:first-child { margin-left: 0; }
+  .avatar-more { background: #1D1D1F; color: #FFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .cat-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-tag { padding: 5px 11px; border-radius: 9999px; border: 1px solid rgba(0,0,0,0.12); font-size: 11.5px; font-weight: 600; color: #424245; background: #FFF; }
+  .cat-tag.hi { border-color: rgba(0,113,227,0.35); background: #EAF3FF; color: #0071E3; }
+
+  /* Main Content Wrap */
+  .wrap { padding: 28px 100px 44px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .sec-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .sec-title span { color: #6E6E73; font-weight: 500; font-size: 15px; margin-left: 8px; }
+  .sec-link { font-size: 13px; font-weight: 600; color: #0066CC; }
+
+  /* Talent Glossary — Tightened Liquid Glass Flap Height */
+  .folders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 30px; }
+  .folder { height: 174px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+  .f-tab { position: absolute; left: 14px; top: 34px; width: 90px; height: 22px; border-radius: 10px 10px 0 0; background: #E4E4EA; border: 1px solid rgba(255,255,255,0.85); }
+  .f-back { position: absolute; left: 0; top: 50px; width: 100%; height: 124px; border-radius: 20px; background: #E7E7EC; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  .f-card { position: absolute; border-radius: 11px; border: 2px solid #FFF; object-fit: cover; box-shadow: 0 8px 18px rgba(0,0,0,0.14); }
+  .f-flap { position: relative; z-index: 4; width: 100%; height: 78px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.76) 100%); backdrop-filter: blur(16px); border: 1.5px solid #FFF; box-shadow: 0 6px 20px rgba(0,0,0,0.07); padding: 12px 15px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .f-top { display: flex; align-items: center; justify-content: space-between; }
+  .f-user { display: flex; align-items: center; gap: 9px; }
+  .f-user img { width: 32px; height: 32px; border-radius: 9999px; object-fit: cover; border: 1.5px solid #FFF; }
+  .f-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.015em; }
+  .f-role { font-size: 11px; color: #6E6E73; }
+  .f-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 9999px; background: #F2F2F7; color: #424245; }
+  .f-pill.blue { background: #0071E3; color: #FFF; }
+  .f-bot { display: flex; justify-content: flex-end; font-size: 11px; font-weight: 600; color: #0066CC; }
+
+  /* Category Jump Pills (Scroll-Spy Anchors) */
+  .filter-bar { background: #FFF; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 6px 24px rgba(0,0,0,0.05); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+  .cats { display: flex; align-items: center; gap: 8px; }
+  .cat { padding: 7px 16px; border-radius: 9999px; font-size: 13px; font-weight: 600; background: #F5F5F7; color: #424245; }
+  .cat.active { background: #1D1D1F; color: #FFF; }
+  .jump-hint { font-size: 12px; color: #86868B; font-weight: 500; }
+
+  /* Ranked Directory */
+  .cat-sec { margin-bottom: 30px; display: flex; flex-direction: column; gap: 10px; }
+  .row { background: #FFF; border-radius: 18px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 10px rgba(0,0,0,0.03); padding: 13px 18px; display: flex; align-items: center; gap: 16px; }
+  .row-top { border: 1.5px solid rgba(0,113,227,0.22); box-shadow: 0 8px 24px rgba(0,0,0,0.055); }
+  .rank-col { width: 48px; text-align: center; flex-shrink: 0; }
+  .rank-num { font-size: 17px; font-weight: 700; color: #6E6E73; }
+  .rank-num.rank-1 { font-size: 20px; color: #1D1D1F; }
+  .thumb { width: 82px; height: 82px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(0,0,0,0.07); flex-shrink: 0; }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .info-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .prod-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
+  .pill-talent { display: inline-flex; align-items: center; gap: 5px; background: #F2F2F7; border-radius: 9999px; padding: 3px 9px 3px 4px; font-size: 11px; font-weight: 600; color: #1D1D1F; }
+  .pill-talent img { width: 16px; height: 16px; border-radius: 9999px; object-fit: cover; }
+  .pill-indo { display: inline-flex; align-items: center; background: #F2F2F7; color: #424245; border-radius: 9999px; padding: 3px 9px; font-size: 11px; font-weight: 600; }
+  .vouch { font-size: 13px; color: #424245; line-height: 1.4; }
+  .actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .upvote { display: flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9999px; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.07); font-size: 12.5px; font-weight: 700; color: #1D1D1F; }
+  .upvote.upvoted { background: #EAF3FF; border-color: rgba(0,113,227,0.35); color: #0071E3; }
+  .price { width: 114px; text-align: right; font-size: 15px; font-weight: 700; }
+  .buy-btn { background: #0071E3; color: #FFF; font-size: 13px; font-weight: 600; padding: 9px 22px; border-radius: 9999px; }
+
+  .closer { background: #1D1D1F; color: #FFF; border-radius: 22px; padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+</style></head>
+<body>
+  <div class="hero-stage">
+    <div class="hero-inner">
+      <div class="nav">
+        <div class="brand"><div class="logo mono">G</div>GEROMBALL Picks</div>
+        <div class="gooey">
+          <div class="gooey-item active">Picks</div>
+          <div class="gooey-item">Talent Lockers</div>
+          <div class="gooey-item">Anti-Buzzer</div>
+        </div>
+        <div class="nav-cta">Cari produk ↗</div>
+      </div>
+
+      <div class="hero">
+        <h1 class="hero-headline">
+          <div class="h-line">
+            <span>'Worth it'</span>
+            <span class="h-thumbs">
+              <span class="h-thumb-wrap t1"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=300&q=85" /></span>
+              <span class="h-thumb-wrap t2"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=85" /></span>
+            </span>
+            <span>products,</span>
+          </div>
+          <div class="h-line"><span>curated by us.</span></div>
+        </h1>
+
+        <div class="hero-subrow">
+          <div class="hero-anchor">Kurasi Tanpa Buzzer<span>GEROMBALL Picks</span></div>
+          <div class="hero-copy">Barang yang beneran dipake talent GEROMBALL dan direkomendasiin warganet Indonesia.</div>
+          <div class="hero-cta">Lihat Ranking ↓</div>
+        </div>
+
+        <div class="hero-bento">
+          <div class="bento-blue">
+            <div class="bento-pill">Filter Budget</div>
+            <div>
+              <div class="bento-counter mono">Rp 1.500.000</div>
+              <div class="blue-track"><div class="blue-fill"></div><div class="blue-thumb"></div></div>
+              <div class="blue-scale mono"><span>Rp 100K</span><span>Rp 5Jt+</span></div>
+            </div>
+            <div class="blue-foot">24 barang masuk budget lo</div>
+          </div>
+
+          <div class="bento-white">
+            <div class="bw-preview">
+              <div class="bw-photo-wrap"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=300&q=85" /></div>
+              <div class="bw-caption">Dipake harian, bukan sekadar di-review.</div>
+            </div>
+            <div class="bw-div"></div>
+            <div class="bw-stat">
+              <div>
+                <div class="bw-num mono">9</div>
+                <div class="bw-label">Talent aktif yang rutin update isi locker mereka.</div>
+              </div>
+              <div class="avatar-stack">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" />
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85" />
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85" />
+                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=85" />
+                <span class="avatar-more mono">+5</span>
+              </div>
+            </div>
+            <div class="bw-div"></div>
+            <div class="bw-stat">
+              <div>
+                <div class="bw-num mono">4</div>
+                <div class="bw-label">Kategori inti dengan ranking langsung di halaman ini.</div>
+              </div>
+              <div class="cat-tags">
+                <span class="cat-tag hi">Wellness</span>
+                <span class="cat-tag">Sleeping</span>
+                <span class="cat-tag">Fashion</span>
+                <span class="cat-tag">Gadgets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">Talent Glossary.<span>Hover folder buat intip isi locker mereka, klik buat buka.</span></div>
+      <div class="sec-link">Lihat semua 9 Talent ›</div>
+    </div>
+    <div class="folders">
+      <div class="folder">
+        <div class="f-tab" style="top:20px;"></div>
+        <div class="f-back" style="top:36px;height:138px;"></div>
+        <img class="f-card" src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=400&q=85" style="left:24px;top:6px;width:72px;height:86px;transform:rotate(-10deg);" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=85" style="left:108px;top:0px;width:76px;height:90px;z-index:2;" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1608229751021-ed4bd8677753?auto=format&fit=crop&w=400&q=85" style="left:192px;top:8px;width:72px;height:86px;transform:rotate(10deg);" />
+        <div class="f-flap">
+          <div class="f-top">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Ole Alatas</div><div class="f-role">Wellness, EDC &amp; Fit</div></div></div>
+            <div class="f-pill blue mono">14 picks</div>
+          </div>
+          <div class="f-bot"><span>Buka Locker →</span></div>
+        </div>
+      </div>
+      <div class="folder">
+        <div class="f-tab"></div><div class="f-back"></div>
+        <img class="f-card" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=85" style="left:46px;top:44px;width:64px;height:66px;transform:rotate(-4deg);" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=85" style="left:114px;top:40px;width:66px;height:68px;z-index:2;" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=85" style="left:184px;top:44px;width:64px;height:66px;transform:rotate(4deg);" />
+        <div class="f-flap">
+          <div class="f-top">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Hanif Thamrin</div><div class="f-role">Travel, Sleep &amp; Gear</div></div></div>
+            <div class="f-pill mono">11 picks</div>
+          </div>
+          <div class="f-bot"><span style="color:#6E6E73;">Buka Locker →</span></div>
+        </div>
+      </div>
+      <div class="folder">
+        <div class="f-tab"></div><div class="f-back"></div>
+        <img class="f-card" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=85" style="left:46px;top:44px;width:64px;height:66px;transform:rotate(-4deg);" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=85" style="left:114px;top:40px;width:66px;height:68px;z-index:2;" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=400&q=85" style="left:184px;top:44px;width:64px;height:66px;transform:rotate(4deg);" />
+        <div class="f-flap">
+          <div class="f-top">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Basya</div><div class="f-role">Electronics &amp; Audio</div></div></div>
+            <div class="f-pill mono">9 picks</div>
+          </div>
+          <div class="f-bot"><span style="color:#6E6E73;">Buka Locker →</span></div>
+        </div>
+      </div>
+      <div class="folder">
+        <div class="f-tab"></div><div class="f-back"></div>
+        <img class="f-card" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=85" style="left:46px;top:44px;width:64px;height:66px;transform:rotate(-4deg);" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=85" style="left:114px;top:40px;width:66px;height:68px;z-index:2;" />
+        <img class="f-card" src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=400&q=85" style="left:184px;top:44px;width:64px;height:66px;transform:rotate(4deg);" />
+        <div class="f-flap">
+          <div class="f-top">
+            <div class="f-user"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=85" /><div><div class="f-name">Karim Nasar</div><div class="f-role">Fashion &amp; Daily Brew</div></div></div>
+            <div class="f-pill mono">8 picks</div>
+          </div>
+          <div class="f-bot"><span style="color:#6E6E73;">Buka Locker →</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="cats">
+        <div class="cat active">Semua</div>
+        <div class="cat">Wellness</div>
+        <div class="cat">Sleeping</div>
+        <div class="cat">Fashion</div>
+        <div class="cat">Electronics &amp; Gadgets</div>
+      </div>
+      <div class="jump-hint">Klik kategori buat lompat ke bagiannya</div>
+    </div>
+
+    
+    <div class="cat-sec" id="wellness">
+      <div class="sec-head" style="margin-bottom:2px;">
+        <div class="sec-title">Wellness<span>Recovery, hidrasi & suplemen harian yang beneran kerasa.</span></div>
+        <div class="sec-link">Lihat semua ›</div>
+      </div>
+      
+      <div class="row row-top">
+        <div class="rank-col">
+          <div class="rank-num mono rank-1">#1</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Hydro Flask Wide Mouth 32oz</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" />Ole's Pick</span>
+          </div>
+          <div class="vouch">Dipake Ole tiap sesi latihan & syuting — es batu tahan 24 jam penuh di panasnya Jakarta, gak pernah bocor di tas.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono upvoted"><span>▲</span><span>248</span></div>
+          <div class="price mono">Rp 649.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#2</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Now Foods Magnesium Glycinate 200mg</span>
+            <span class="pill-indo">Vouched by Indo</span>
+          </div>
+          <div class="vouch">Suplemen paling sering direkomendasiin warganet Indo buat otot abis main bola & tidur lebih pulas tanpa efek lemes.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>192</span></div>
+          <div class="price mono">Rp 315.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#3</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Garmin Forerunner 165 Music</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85" />Hanif's Pick</span>
+          </div>
+          <div class="vouch">Dipake Hanif buat pantau HRV & recovery mingguan — layar AMOLED tajem, baterai awet seminggu lebih.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>154</span></div>
+          <div class="price mono">Rp 4.299.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-sec" id="sleeping">
+      <div class="sec-head" style="margin-bottom:2px;">
+        <div class="sec-title">Sleeping<span>Biar kualitas tidur naik drastis, bangun tanpa pegel.</span></div>
+        <div class="sec-link">Lihat semua ›</div>
+      </div>
+      
+      <div class="row row-top">
+        <div class="rank-col">
+          <div class="rank-num mono rank-1">#1</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Doze Ergonomic Memory Foam Pillow</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85" />Hanif's Pick</span>
+          </div>
+          <div class="vouch">Bantal andalan Hanif setelah coba 5 merek — leher gak kaku pas bangun, sarung bamboo adem buat AC Jakarta.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>214</span></div>
+          <div class="price mono">Rp 489.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#2</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Kintakun Tencel Bamboo Bedsheet Set</span>
+            <span class="pill-indo">Vouched by Indo</span>
+          </div>
+          <div class="vouch">Paling banyak di-vouch di thread tidur Jakarta — dingin pas pertama nempel, makin dicuci makin lembut.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>176</span></div>
+          <div class="price mono">Rp 799.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#3</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Euodia Cedarwood & Lavender Sleep Mist</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=85" />Karim's Pick</span>
+          </div>
+          <div class="vouch">Dipake Karim sebelum tidur tiap malem — wangi tenang gak nyengat, bikin kamar kerasa kayak hotel.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>129</span></div>
+          <div class="price mono">Rp 225.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-sec" id="fashion">
+      <div class="sec-head" style="margin-bottom:2px;">
+        <div class="sec-title">Fashion<span>Potongan rapi, bahan adem, aman buat harian & matchday.</span></div>
+        <div class="sec-link">Lihat semua ›</div>
+      </div>
+      
+      <div class="row row-top">
+        <div class="rank-col">
+          <div class="rank-num mono rank-1">#1</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Pitch Boy Matchday Capsule Tee</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" />Ole's Pick</span>
+          </div>
+          <div class="vouch">Dipake Ole di 6 episode terakhir — bahan heavyweight adem, jatohnya rapi di bahu, gak melar abis dicuci.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>231</span></div>
+          <div class="price mono">Rp 389.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#2</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Uniqlo Airism Oversized Crew Neck</span>
+            <span class="pill-indo">Vouched by Indo</span>
+          </div>
+          <div class="vouch">Kaos paling aman buat cuaca Jakarta — adem dipakai seharian, gak bikin gerah.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>184</span></div>
+          <div class="price mono">Rp 199.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#3</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1623998024112-74fd3267d19c?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Seiko 5 Sports SRPD55 Automatic</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85" />Ole's Pick</span>
+          </div>
+          <div class="vouch">Jam daily beater Ole 3 tahun tanpa drama — masuk buat kaos santai sampe kemeja meeting.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>168</span></div>
+          <div class="price mono">Rp 3.450.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-sec" id="electronics">
+      <div class="sec-head" style="margin-bottom:2px;">
+        <div class="sec-title">Electronics & Gadgets<span>Audio fokus, desk setup, dan travel tech yang awet bertahun-tahun.</span></div>
+        <div class="sec-link">Lihat semua ›</div>
+      </div>
+      
+      <div class="row row-top">
+        <div class="rank-col">
+          <div class="rank-num mono rank-1">#1</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Sony WH-1000XM5 Wireless ANC</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85" />Basya's Pick</span>
+          </div>
+          <div class="vouch">Andalan Basya buat editing & flight — noise cancelling paling senyap, ringan dipakai 4 jam nonstop.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>226</span></div>
+          <div class="price mono">Rp 4.899.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#2</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Keychron K2 Pro Mechanical Keyboard</span>
+            <span class="pill-talent"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85" />Basya's Pick</span>
+          </div>
+          <div class="vouch">Keyboard harian meja kerja Basya — wireless stabil buat Mac & Windows, rasa ketik solid tanpa berisik.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>189</span></div>
+          <div class="price mono">Rp 1.690.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+      <div class="row ">
+        <div class="rank-col">
+          <div class="rank-num mono ">#3</div>
+        </div>
+        <img class="thumb" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=85" />
+        <div class="info">
+          <div class="info-head">
+            <span class="prod-name">Bellroy Transit Workpack 20L</span>
+            <span class="pill-indo">Vouched by Indo</span>
+          </div>
+          <div class="vouch">Tas laptop paling sering di-vouch pekerja Jakarta — kompartemen rapi, bahu gak pegel buat komuter.</div>
+        </div>
+        <div class="actions">
+          <div class="upvote mono"><span>▲</span><span>162</span></div>
+          <div class="price mono">Rp 2.950.000</div>
+          <div class="buy-btn">Beli</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="closer">
+      <div>
+        <div style="font-size:16px;font-weight:600;">Semua rekomendasi di sini dicek dulu, biar yang tayang cuma barang yang beneran dipake.</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div style="background:rgba(255,255,255,0.14);padding:9px 18px;border-radius:9999px;font-size:13px;font-weight:600;">FAQ ›</div>
+        <div style="background:#FFF;color:#1D1D1F;padding:9px 18px;border-radius:9999px;font-size:13px;font-weight:600;">Lihat Metodologi ›</div>
+      </div>
+    </div>
+  </div>
+</body></html>
