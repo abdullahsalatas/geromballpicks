@@ -4,7 +4,10 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { GMark } from "@/components/ui/g-mark";
 import type { NavData, SearchEntry } from "@/domains/catalog/view";
+import { container } from "@/lib/layout";
+import { cn } from "@/lib/utils";
 import { MainNav } from "./main-nav";
 import { MobileNav } from "./mobile-nav";
 import { activeSection } from "./nav-meta";
@@ -38,9 +41,9 @@ export function SiteHeader({ searchIndex, nav }: { searchIndex: SearchEntry[]; n
   }, []);
 
   return (
-    <header className="relative z-40 mx-auto grid h-16 w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-3 px-5 md:h-[76px] md:grid-cols-[1fr_auto_1fr] md:px-10 xl:px-[100px]">
-      <Link href="/" className="flex min-h-11 items-center gap-2.5 justify-self-start text-[16px] font-bold tracking-[-0.02em]" aria-label="GEROMBALL Picks, ke beranda">
-        <span className="mono flex size-7 items-center justify-center rounded-lg bg-ink text-[13px] font-bold text-[var(--ink-inverse)]">G</span>
+    <header className={cn(container, "relative z-40 grid h-16 grid-cols-[1fr_auto] items-center gap-3 md:h-[76px] md:grid-cols-[1fr_auto_1fr]")}>
+      <Link href="/" className="flex min-h-11 items-center gap-2.5 justify-self-start text-lg font-bold tracking-tight" aria-label="GEROMBALL Picks, ke beranda">
+        <GMark size={28} />
         <span>GEROMBALL Picks</span>
       </Link>
 
@@ -53,12 +56,12 @@ export function SiteHeader({ searchIndex, nav }: { searchIndex: SearchEntry[]; n
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+K Meta+K"
           aria-label="Cari produk"
-          className="btn btn-ghost size-11 gap-2 px-0 md:size-auto md:pr-2 md:pl-3.5"
+          className="btn btn-ghost btn-md size-11 gap-2 px-0 md:size-auto md:pr-2 md:pl-3.5"
         >
-          <Search aria-hidden className="size-[17px] text-ink-2" strokeWidth={2.2} />
+          <Search aria-hidden className="size-5 text-ink-2 md:size-4" strokeWidth={2} />
           <span className="max-md:hidden">Cari produk</span>
           {shortcut && (
-            <kbd className="mono rounded-md border border-specular bg-well px-1.5 py-0.5 text-[11px] font-semibold text-ink-2 max-md:hidden">{shortcut}</kbd>
+            <kbd className="mono rounded-2xs border border-specular bg-well px-1.5 py-0.5 text-2xs font-semibold text-ink-2 max-md:hidden">{shortcut}</kbd>
           )}
         </button>
         <MobileNav nav={nav} section={section} />

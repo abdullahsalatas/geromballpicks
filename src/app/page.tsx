@@ -39,7 +39,7 @@ export default async function HomePage() {
       <BudgetProvider>
         <CatalogProvider sections={directory}>
           <JsonLd data={itemListLd("Ranking GEROMBALL Picks", "/", top, siteUrl())} />
-          <div className={cn(container, "pb-10")}>
+          <div className={container}>
             <Suspense fallback={null}>
               <div className="pt-4">
                 <DropFromQuery />
@@ -56,11 +56,11 @@ export default async function HomePage() {
               preview={tee?.image ?? ""}
             />
           </div>
-          <div className={cn(container, "pt-7")}>
+          <div className={cn(container, "pt-section-sm md:pt-section")}>
             <TalentGlossary talents={glossary} />
-            <CategoryJumpBar categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} hint="Klik kategori buat lompat ke bagiannya" />
+            <CategoryJumpBar categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
             <CatalogDirectory attr={{ ref: "home" }} />
-            <div className="mt-8">
+            <div className="mt-section-sm md:mt-section">
               <TrustCloser />
             </div>
           </div>

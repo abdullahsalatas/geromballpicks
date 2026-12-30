@@ -52,7 +52,7 @@ function ChipGroup<T extends string>({
             key={o.value}
             className={cn(
               "relative flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-[14px] font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-link)]",
-              value === o.value ? "border-transparent bg-accent text-accent-ink" : "border-specular bg-well text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-strong",
+              value === o.value ? "border-transparent bg-accent-bright text-accent-ink" : "border-specular bg-well text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-strong",
             )}
           >
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />
@@ -221,13 +221,13 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
     });
   }
 
-  const priceHint = !v.price.trim() ? "Boleh ditulis 749rb, 1,2jt, atau 749.000" : priceIdr ? <span className="mono text-ink-2">{formatRupiah(priceIdr)}</span> : undefined;
+  const priceHint = !v.price.trim() ? "Boleh ditulis 749rb, 1,2jt, atau 749.000" : priceIdr ? <span className="mono font-medium text-ink-2">{formatRupiah(priceIdr)}</span> : undefined;
   const urlHint = !v.storeUrl.trim() ? "Opsional. Shopee, Tokopedia, TikTok Shop, Zalora, Blibli, atau toko resmi brand." : storeRoute ? `Terbaca sebagai rute ${storeRoute.label}` : undefined;
   const urlError = errors.storeUrl ?? (v.storeUrl.trim() && !storeRoute ? "Host belum ada di allowlist /go, link tidak akan dipakai" : undefined);
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-      <form onSubmit={submit} noValidate className="card flex flex-col gap-5 rounded-[24px] p-5 md:p-6">
+      <form onSubmit={submit} noValidate className="card flex flex-col gap-5 rounded-xl p-5 md:p-6">
         <ChipGroup legend="Talent" name="talent" value={v.talent} onChange={set("talent")} error={errors.talent} options={talents.map((t) => ({ value: t.slug, label: t.shortName }))} />
         <div className="grid gap-4 md:grid-cols-[1fr_220px]">
           <TextField
@@ -261,7 +261,7 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
           value={v.quote}
           onChange={set("quote")}
           error={errors.quote}
-          hint={<span className="mono">{v.quote.length}/200</span>}
+          hint={<span className="mono font-medium">{v.quote.length}/200</span>}
           maxLength={200}
           placeholder="Dipake tiap latihan, es batunya masih ada sampai sore."
         />
@@ -290,7 +290,7 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-specular pt-4 sm:flex-row sm:items-center">
-          <button type="submit" disabled={pending} className="btn btn-buy grid min-h-12 w-full text-[15px] sm:w-auto sm:px-8">
+          <button type="submit" disabled={pending} className="btn btn-buy btn-lg grid min-h-12 w-full text-[15px] sm:w-auto sm:px-8">
             <span className={cn("[grid-area:1/1]", pending && "invisible")}>Kirim ke antrean</span>
             <span aria-hidden className={cn("[grid-area:1/1]", !pending && "invisible")}>
               Mengirim…
@@ -302,7 +302,7 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
           {status && (
             <div
               role={status.tone === "err" ? "alert" : "status"}
-              className={cn("rounded-[14px] px-4 py-3 text-[13.5px]", status.tone === "ok" ? "bg-verified-soft text-ink" : "bg-quarantine-soft text-ink")}
+              className={cn("rounded-sm px-4 py-3 text-[13.5px]", status.tone === "ok" ? "bg-verified-soft text-ink" : "bg-quarantine-soft text-ink")}
             >
               <p className={cn("font-semibold", status.tone === "ok" ? "text-verified" : "text-quarantine")}>{status.text}</p>
               {status.queued && !status.queued.duplicate && status.queued.missing.length > 0 && (
@@ -319,13 +319,13 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
       </form>
 
       <aside aria-label="Pratinjau" className="flex flex-col gap-4 lg:sticky lg:top-24">
-        <section aria-labelledby="intake-checks" className="card rounded-[20px] p-4">
+        <section aria-labelledby="intake-checks" className="card rounded-md p-4">
           <h2 id="intake-checks" className="text-[14px] font-bold">
             Kesiapan review
           </h2>
           <ul className="mt-3 flex flex-col gap-2">
             {preview.checks.gates.map((g) => (
-              <li key={g.key} className="flex items-start gap-2.5 rounded-[12px] bg-well p-3">
+              <li key={g.key} className="flex items-start gap-2.5 rounded-sm bg-well p-3">
                 <span aria-hidden className={cn("mt-px flex size-5 shrink-0 items-center justify-center rounded-full", g.pass ? "bg-verified-soft text-verified" : "bg-captrap-soft text-captrap")}>
                   <svg viewBox="0 0 12 12" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     {g.pass ? <path d="M2.5 6.5 5 9l4.5-6" /> : <path d="M6 3v3.5M6 9h.01" />}
@@ -342,7 +342,7 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
             ))}
           </ul>
         </section>
-        <section aria-labelledby="intake-opt" className="card rounded-[20px] p-4">
+        <section aria-labelledby="intake-opt" className="card rounded-md p-4">
           <h2 id="intake-opt" className="text-[14px] font-bold">
             Affiliate Route Optimizer
           </h2>
@@ -353,7 +353,7 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
           ) : (
             <dl className="mt-3 flex flex-col gap-2 text-[13px]">
               {preview.opt.quotes.map((q) => (
-                <div key={q.route.network} className="flex items-baseline justify-between gap-3 rounded-[12px] bg-well p-3">
+                <div key={q.route.network} className="flex items-baseline justify-between gap-3 rounded-sm bg-well p-3">
                   <dt className="min-w-0">
                     <span className="block font-semibold">{q.route.label}</span>
                     <span className="block text-[12px] text-ink-2">{q.formula}</span>
@@ -362,7 +362,7 @@ export function IntakeForm({ talents }: { talents: IntakeTalentOption[] }) {
                 </div>
               ))}
               {preview.opt.capTraps.map((t) => (
-                <p key={t.network} className="rounded-[12px] bg-captrap-soft px-3 py-2 text-[12.5px] text-captrap">
+                <p key={t.network} className="rounded-sm bg-captrap-soft px-3 py-2 text-[12.5px] text-captrap">
                   Cap trap: {t.message}
                 </p>
               ))}

@@ -54,7 +54,7 @@ export function ProductTestimonyCard({
     <section aria-label={`Testimoni ${productName}`} className={cn("flex flex-col", split && "md:flex-row md:items-center")}>
       <div
         className={cn(
-          "relative w-full shrink-0 overflow-hidden rounded-3xl bg-well",
+          "relative w-full shrink-0 overflow-hidden rounded-xl bg-well",
           split ? "aspect-[4/3] md:aspect-square md:w-[min(440px,48%)]" : "aspect-[16/10]",
         )}
       >
@@ -65,7 +65,7 @@ export function ProductTestimonyCard({
             fill
             priority={priority}
             sizes={split ? "(min-width: 768px) 440px, 100vw" : "480px"}
-            className="photo rounded-3xl"
+            className="photo rounded-xl"
             draggable={false}
           />
         ) : null}
@@ -74,8 +74,8 @@ export function ProductTestimonyCard({
       <div
         onKeyDown={onKeyDown}
         className={cn(
-          "relative z-10 rounded-3xl border border-(color:--glass-panel-border) border-t-(color:--glass-edge) bg-(--surface-float) shadow-(--shadow-float-card) backdrop-blur-xl",
-          split ? "mx-3 -mt-12 p-5 md:mx-0 md:-ml-16 md:mt-0 md:min-w-0 md:flex-1 md:p-8" : "mx-3 -mt-14 p-5",
+          "relative z-10 rounded-xl border border-panel border-t-(color:--glass-edge) bg-(--surface-float) shadow-float-card backdrop-blur-xl",
+          split ? "mx-3 -mt-12 p-card md:mx-0 md:-ml-16 md:mt-0 md:min-w-0 md:flex-1 md:p-feature-lg" : "mx-3 -mt-14 p-card",
         )}
       >
         <div
@@ -99,31 +99,31 @@ export function ProductTestimonyCard({
                 aria-label={multiple ? `${i + 1} dari ${count}` : undefined}
                 className="testimony-slide flex flex-col"
               >
-                <blockquote className={cn("text-ink", split ? "text-[17px] leading-relaxed md:text-[19px] md:leading-[1.6]" : "text-[16px] leading-relaxed")}>
+                <blockquote className={cn("text-ink", split ? "text-lg leading-relaxed md:text-xl md:leading-[1.6]" : "text-lg leading-relaxed")}>
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-5">
                   {t.avatar ? (
                     <Image src={t.avatar} alt="" width={36} height={36} sizes="36px" className="photo size-9 shrink-0 rounded-full" />
                   ) : (
-                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full border border-specular bg-well text-[13px] font-bold text-ink-2 uppercase">
+                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full border border-specular bg-well text-sm font-bold text-ink-2 uppercase">
                       {t.author.replace(/^[@u/]+/, "").charAt(0)}
                     </span>
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px] font-semibold text-ink">{t.author}</span>
-                    <span className="block text-[12.5px] text-ink-2">{t.context}</span>
+                    <span className="block truncate text-md font-semibold text-ink">{t.author}</span>
+                    <span className="block text-xs text-ink-2">{t.context}</span>
                   </span>
                   {t.link &&
                     (t.link.external ? (
-                      <a href={t.link.href} target="_blank" rel="noopener nofollow ugc" className="link inline-flex min-h-11 items-center gap-1 text-[13px]">
+                      <a href={t.link.href} target="_blank" rel="noopener nofollow ugc" className="link inline-flex min-h-11 items-center gap-1 text-sm">
                         {t.link.label}
-                        <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={2.4} />
+                        <ArrowUpRight aria-hidden className="size-4" strokeWidth={2} />
                       </a>
                     ) : (
-                      <Link href={t.link.href} className="link inline-flex min-h-11 items-center gap-1 text-[13px]">
+                      <Link href={t.link.href} className="link inline-flex min-h-11 items-center gap-1 text-sm">
                         {t.link.label}
-                        <ArrowRight aria-hidden className="size-3.5" strokeWidth={2.4} />
+                        <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
                       </Link>
                     ))}
                 </figcaption>
@@ -148,7 +148,7 @@ export function ProductTestimonyCard({
                   <span
                     className={cn(
                       "size-2 rounded-full transition-colors duration-[var(--dur-hover)] ease-out",
-                      i === index ? "bg-accent" : cn("bg-ink-3/50", `${FINE_HOVER}:group-hover/dot:bg-ink-3`),
+                      i === index ? "bg-accent-bright" : cn("bg-ink-3/50", `${FINE_HOVER}:group-hover/dot:bg-ink-3`),
                     )}
                   />
                 </button>
@@ -167,12 +167,9 @@ export function ProductTestimonyCard({
                   onClick={() => go(index + dir)}
                   aria-controls={regionId}
                   aria-label={label}
-                  className={cn(
-                    "btn size-10 border border-strong bg-well px-0 text-ink pointer-coarse:size-11",
-                    `${FINE_HOVER}:hover:bg-raised`,
-                  )}
+                  className="btn btn-ghost size-10 px-0 pointer-coarse:size-11"
                 >
-                  <Icon aria-hidden className="size-[18px]" strokeWidth={2.2} />
+                  <Icon aria-hidden className="size-5" strokeWidth={2} />
                 </button>
               ))}
             </div>
@@ -181,7 +178,7 @@ export function ProductTestimonyCard({
 
         {skipIf ? (
           <div className="mt-5 border-t border-specular pt-4">
-            <p className="text-[14px] leading-relaxed text-ink-2">
+            <p className="text-md leading-relaxed text-ink-2">
               <span className="font-bold text-captrap">Skip kalau… </span>
               {skipIf}
             </p>

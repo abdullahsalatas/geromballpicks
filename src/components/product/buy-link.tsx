@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface BuyAttribution {
@@ -14,7 +15,10 @@ export function goHref(slug: string, attr: BuyAttribution = {}): string {
   return `/go/${slug}${qs ? `?${qs}` : ""}`;
 }
 
-/** Green Beli CTA → /go/[slug] (server resolves the allowlisted destination). */
+/**
+ * Green Beli CTA → /go/[slug] (server resolves the allowlisted destination). The 12px ArrowUpRight
+ * says "opens the store in a new tab" without changing the locked `Beli` label (UX-06).
+ */
 export function BuyLink({
   slug,
   attr,
@@ -34,9 +38,10 @@ export function BuyLink({
       target="_blank"
       rel="sponsored nofollow noopener"
       aria-label={`${label} ${productName}`}
-      className={cn("btn btn-buy", className)}
+      className={cn("btn btn-buy btn-md gap-1 pr-4", className)}
     >
       {label}
+      <ArrowUpRight aria-hidden className="size-3" strokeWidth={2} />
     </a>
   );
 }

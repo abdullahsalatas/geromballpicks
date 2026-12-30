@@ -27,7 +27,7 @@ export function SignOutButton() {
       onClick={signOut}
       disabled={status === "sending"}
       aria-describedby={status === "error" ? "signout-err" : undefined}
-      className="btn btn-ghost relative grid min-h-10 self-stretch text-[13px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="btn btn-ghost btn-md relative grid min-h-10 self-stretch focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <span className={cn("[grid-area:1/1]", status === "sending" && "invisible")}>Keluar</span>
       <span aria-hidden className={cn("[grid-area:1/1]", status !== "sending" && "invisible")}>

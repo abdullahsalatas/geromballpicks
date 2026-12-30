@@ -27,7 +27,7 @@ const BAR_TEXT = "text-transparent";
 
 const SIZES = {
   xs: {
-    label: "gap-1 px-2 py-1.5 text-[11px] leading-4 [&_svg]:size-[11px]",
+    label: "gap-1 px-2 py-1.5 text-2xs leading-4 [&_svg]:size-[11px]",
     radius: 8,
     separation: 14,
   },

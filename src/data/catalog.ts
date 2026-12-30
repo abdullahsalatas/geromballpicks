@@ -136,7 +136,7 @@ export const talents: Talent[] = [
     name: "Ole Alatas",
     shortName: "Ole",
     role: "Wellness, EDC & Fit",
-    bio: "Barang harian yang beneran gue pake buat latihan, syuting GEROMBALL, dan aktivitas di Jakarta. Kalau udah gak gue pake, langsung gue turunin dari sini.",
+    bio: "Barang harian yang beneran Ole pakai buat latihan, syuting GEROMBALL, dan aktivitas di Jakarta. Kalau sudah gak dipakai, langsung diturunin dari sini.",
     portrait: img("1506794778202-cad84cf45f1d"),
   },
   {
@@ -152,7 +152,7 @@ export const talents: Talent[] = [
     name: "Basya",
     shortName: "Basya",
     role: "Electronics & Audio",
-    bio: "Editing tiap hari, jadi audio dan meja kerja harus enak. Ini setup yang gue pake sendiri, bukan pinjaman brand.",
+    bio: "Editing tiap hari, jadi audio dan meja kerja harus enak. Ini setup yang Basya pakai sendiri, bukan pinjaman brand.",
     portrait: img("1500648767791-00dcc994a43e"),
   },
   {
@@ -160,7 +160,7 @@ export const talents: Talent[] = [
     name: "Karim Nasar",
     shortName: "Karim",
     role: "Fashion & Daily Brew",
-    bio: "Suka yang simpel tapi rapi. Isi locker ini barang yang gue pake berulang kali, bukan sekali foto doang.",
+    bio: "Suka yang simpel tapi rapi. Isi locker ini barang yang Karim pakai berulang kali, bukan sekali foto doang.",
     portrait: img("1539571696357-5a69c17a67c6"),
   },
   {
@@ -176,7 +176,7 @@ export const talents: Talent[] = [
     name: "Bang Gundo",
     shortName: "Gundo",
     role: "Gym & Matchday",
-    bio: "Latihan beban lima kali seminggu, tribun tiap akhir pekan. Semua yang di sini udah gue uji keringetan.",
+    bio: "Latihan beban lima kali seminggu, tribun tiap akhir pekan. Semua yang di sini sudah Gundo uji sampai keringetan.",
     portrait: img("1527980965255-d3b416303d12"),
   },
   {
@@ -184,7 +184,7 @@ export const talents: Talent[] = [
     name: "Dolly",
     shortName: "Dolly",
     role: "Work Desk & Calm",
-    bio: "Kerja dari kamar kos sampai studio. Gue pilih barang yang bikin kerja fokus dan kamar tetap tenang.",
+    bio: "Kerja dari kamar kos sampai studio. Dolly pilih barang yang bikin kerja fokus dan kamar tetap tenang.",
     portrait: img("1535713875002-d1d0cf377fde"),
   },
   {
@@ -200,7 +200,7 @@ export const talents: Talent[] = [
     name: "Nuggy",
     shortName: "Nuggy",
     role: "Budget Finds & Sneakers",
-    bio: "Spesialis barang murah yang gak murahan. Kalau ada versi lebih hemat yang sama bagusnya, pasti gue cari.",
+    bio: "Spesialis barang murah yang gak murahan. Kalau ada versi lebih hemat yang sama bagusnya, pasti Nuggy cari.",
     portrait: img("1519085360753-af0119f7cbe7"),
   },
 ];

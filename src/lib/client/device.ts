@@ -32,6 +32,17 @@ export function hasUpvoted(slug: string): boolean {
   }
 }
 
+/** Rolls back an optimistic vote whose request never reached the server, so the reader can retry. */
+export function unmarkUpvoted(slug: string) {
+  memory.delete(slug);
+  try {
+    localStorage.removeItem(`gp_up:${slug}`);
+  } catch {
+    /* storage unavailable: memory rollback is enough */
+  }
+  listeners.forEach((l) => l());
+}
+
 export function markUpvoted(slug: string) {
   memory.add(slug);
   listeners.forEach((l) => l());

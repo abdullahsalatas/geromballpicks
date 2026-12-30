@@ -11,7 +11,7 @@ export function HeroBudgetCard({ prices, layout, className }: { prices: number[]
       layout={layout}
       className={className}
       footer={(n, total, unlimited) =>
-        unlimited ? `Semua ${total} barang masuk budget lo` : n === 0 ? "Belum ada barang di budget ini, geser sedikit lagi" : `${n} barang masuk budget lo`
+        unlimited ? `Semua ${total} barang masuk budget kamu` : n === 0 ? "Belum ada barang di budget ini, geser sedikit lagi" : `${n} barang masuk budget kamu`
       }
     />
   );
@@ -25,7 +25,7 @@ export function LockerBudgetCard({ prices, talentShort, talentSlug }: { prices: 
       label="Filter Budget Locker"
       talent={talentSlug}
       className="min-h-[220px] md:min-h-[268px]"
-      footer={(n, total, unlimited) => (unlimited ? `Semua ${total} barang ${talentShort} masuk budget lo` : `${n} dari ${total} barang ${talentShort} masuk budget lo`)}
+      footer={(n, total, unlimited) => (unlimited ? `Semua ${total} barang ${talentShort} masuk budget kamu` : `${n} dari ${total} barang ${talentShort} masuk budget kamu`)}
     />
   );
 }

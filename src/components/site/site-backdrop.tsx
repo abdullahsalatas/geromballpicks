@@ -20,7 +20,7 @@ export function SiteBackdrop() {
         grain={0.22}
         speed={0.6}
       />
-      <div className="absolute inset-0 [background:radial-gradient(900px_520px_at_85%_10%,rgba(9,9,11,0.55),transparent_70%)]" />
+      <div className="absolute inset-0 [background:var(--hero-vignette)]" />
       <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-[var(--surface-canvas)]" />
     </div>
   );

@@ -1,7 +1,10 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
+import { track } from "@/lib/client/telemetry";
+import { formatRupiah, formatRupiahCompact } from "@/lib/utils";
+import { BUDGET_MAX, useBudget } from "./budget";
 
 /**
  * Category jump pills with IntersectionObserver scroll-spy. "Semua" is active above the first
@@ -10,8 +13,9 @@ import { cn } from "@/lib/utils";
 /** "Semua" stays active until the first section reaches the sticky bar (top-3 + bar + margin). */
 const SEMUA_OFFSET_PX = 180;
 
-export function CategoryJumpBar({ categories, hint }: { categories: { slug: string; name: string }[]; hint?: string }) {
+export function CategoryJumpBar({ categories }: { categories: { slug: string; name: string }[] }) {
   const [active, setActive] = useState<string>("semua");
+  const { budget, setBudget, unlimited } = useBudget();
 
   useEffect(() => {
     const sections = categories.map((c) => document.getElementById(c.slug)).filter((el): el is HTMLElement => Boolean(el));
@@ -44,9 +48,11 @@ export function CategoryJumpBar({ categories, hint }: { categories: { slug: stri
   const pills = [{ slug: "semua", name: "Semua" }, ...categories];
 
   return (
-    <nav aria-label="Lompat ke kategori" className="sticky top-3 z-30 mb-[26px]">
-      <div className="card flex items-center justify-between gap-4 rounded-[20px] px-2.5 py-2.5 backdrop-blur-xl md:px-4">
-        <ul className="no-scrollbar -my-1 flex items-center gap-2 overflow-x-auto py-1">
+    <nav aria-label="Lompat ke kategori" className="sticky top-3 z-30 mb-6">
+      {/* Below lg the category row alone can't fit, so the budget chip drops to its own row instead of
+          sitting beside (and clipping) the scrolling chips. Side by side only from lg, where both fit. */}
+      <div className="glass flex flex-col gap-2 rounded-lg p-bar md:px-4 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+        <ul className="no-scrollbar -my-1 flex min-w-0 items-center gap-2 overflow-x-auto py-1">
           {pills.map((p) => {
             const isActive = active === p.slug;
             return (
@@ -55,10 +61,7 @@ export function CategoryJumpBar({ categories, hint }: { categories: { slug: stri
                   href={p.slug === "semua" ? "#direktori" : `#${p.slug}`}
                   aria-current={isActive ? "true" : undefined}
                   onClick={() => setActive(p.slug)}
-                  className={cn(
-                    "inline-flex min-h-9 items-center rounded-full px-4 text-[13px] whitespace-nowrap [@media(pointer:coarse)]:min-h-11",
-                    isActive ? "bg-accent-bright font-bold text-accent-ink" : "bg-subtle font-semibold text-ink-2 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink",
-                  )}
+                  className="chip"
                 >
                   {p.name}
                 </a>
@@ -66,7 +69,22 @@ export function CategoryJumpBar({ categories, hint }: { categories: { slug: stri
             );
           })}
         </ul>
-        {hint && <span className="hidden shrink-0 text-[12px] font-medium text-ink-2 lg:block">{hint}</span>}
+        {/* Budget status (UX-07): shows the hero filter is on, one tap clears it. A status chip, never a slider. */}
+        {!unlimited && (
+          <button
+            type="button"
+            onClick={() => {
+              setBudget(BUDGET_MAX);
+              track({ type: "filter_change", category: "budget:max" });
+            }}
+            aria-label={`Hapus filter budget sampai ${formatRupiah(budget)}`}
+            className="chip shrink-0 gap-1.5 self-start pr-3 text-ink shadow-[inset_0_0_0_1px_var(--hairline-accent)] lg:self-auto"
+          >
+            <span>Budget s.d.</span>
+            <span className="mono">{formatRupiahCompact(budget)}</span>
+            <X aria-hidden className="size-4" strokeWidth={2} />
+          </button>
+        )}
       </div>
     </nav>
   );

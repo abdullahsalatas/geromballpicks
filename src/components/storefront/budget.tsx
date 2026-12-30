@@ -3,10 +3,10 @@
 import { createContext, useContext, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { track } from "@/lib/client/telemetry";
-import { cn } from "@/lib/utils";
+import { cn, formatRupiahCompact } from "@/lib/utils";
 
 export const BUDGET_MIN = 100_000;
-export const BUDGET_MAX = 5_000_000; // "Rp 5Jt+" = no upper limit
+export const BUDGET_MAX = 5_000_000; // "Rp 5jt+" = no upper limit
 const STEP = 50_000;
 
 type BudgetCtx = { budget: number; setBudget: (n: number) => void; fits: (price: number) => boolean; unlimited: boolean };
@@ -64,14 +64,14 @@ export function BudgetCard({
     <section
       aria-label={label}
       className={cn(
-        "flex flex-col justify-between rounded-[24px] text-accent-ink shadow-[var(--shadow-accent)] [background:var(--budget-gradient)]",
-        layout === "row" ? "gap-3 px-4 py-4" : "gap-4 px-[26px] pt-6 pb-[22px]",
+        "flex flex-col justify-between rounded-xl text-accent-ink shadow-accent [background:var(--budget-gradient)]",
+        layout === "row" ? "gap-3 p-4" : "gap-4 p-feature",
         className,
       )}
     >
-      <div className={cn("flex", layout === "row" ? "items-center justify-between gap-3" : "flex-col items-start gap-[18px]")}>
-        <span className="inline-flex rounded-full bg-accent-ink px-4 py-[7px] text-[12.5px] font-bold text-[var(--accent-on-ink)]">{label}</span>
-        <output htmlFor={id} aria-live="polite" className={cn("mono font-bold tracking-[-0.03em]", layout === "row" ? "text-[22px]" : "text-[30px] md:text-[36px]")}>
+      <div className={cn("flex", layout === "row" ? "items-center justify-between gap-3" : "flex-col items-start gap-4")}>
+        <span className="inline-flex rounded-full bg-accent-ink px-4 py-[7px] text-xs font-bold text-(--accent-on-ink)">{label}</span>
+        <output htmlFor={id} aria-live="polite" className={cn("mono font-bold tracking-tighter", layout === "row" ? "text-budget-row" : "text-budget-sm md:text-budget")}>
           <AnimatedCounter value={budget} prefix="Rp " separator="." suffix={unlimited ? "+" : undefined} duration={0.35} />
         </output>
       </div>
@@ -97,12 +97,12 @@ export function BudgetCard({
           className="budget-range"
           style={{ "--fill": `${fill}%` } as React.CSSProperties}
         />
-        <div className="mono mt-1 flex justify-between text-[11px] font-semibold text-[var(--accent-ink-soft)]">
-          <span>Rp 100K</span>
-          <span>Rp 5Jt+</span>
+        <div className="mono mt-1 flex justify-between text-2xs font-semibold text-(--accent-ink-soft)">
+          <span>{formatRupiahCompact(BUDGET_MIN)}</span>
+          <span>{formatRupiahCompact(BUDGET_MAX)}+</span>
         </div>
       </div>
-      <p className="text-[13px] font-semibold tabular-nums" aria-live="polite">
+      <p className="text-sm font-semibold tabular-nums" aria-live="polite">
         {footer(matching, prices.length, unlimited)}
       </p>
     </section>

@@ -72,7 +72,7 @@ export function AdminLoginForm({ mode, next, initialError }: { mode: Mode; next:
   const label = usesEmail && method === "magic" ? "Kirim link masuk" : "Masuk";
 
   return (
-    <form onSubmit={submit} noValidate className="card mx-auto mt-10 flex w-full max-w-md flex-col gap-4 rounded-[24px] p-6">
+    <form onSubmit={submit} noValidate className="card mx-auto mt-10 flex w-full max-w-md flex-col gap-4 rounded-xl p-6">
       <div>
         <h1 className="text-[22px] font-bold tracking-[-0.02em]">Taste Gate Editor</h1>
         <p className="mt-1 text-[14px] text-ink-2">
@@ -90,7 +90,7 @@ export function AdminLoginForm({ mode, next, initialError }: { mode: Mode; next:
               onClick={() => pick(m)}
               className={cn(
                 "min-h-10 rounded-full text-[13.5px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                method === m ? "bg-accent text-accent-ink" : "text-ink-2 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink",
+                method === m ? "bg-accent-bright text-accent-ink" : "text-ink-2 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink",
               )}
             >
               {m === "password" ? "Password" : "Link email"}
@@ -144,7 +144,7 @@ export function AdminLoginForm({ mode, next, initialError }: { mode: Mode; next:
         </p>
       )}
 
-      <button type="submit" disabled={!canSubmit} className="btn btn-buy grid min-h-11 text-[14px]">
+      <button type="submit" disabled={!canSubmit} className="btn btn-buy btn-lg grid">
         <span className={cn("[grid-area:1/1]", status === "sending" && "invisible")}>{label}</span>
         <span aria-hidden className={cn("[grid-area:1/1]", status !== "sending" && "invisible")}>
           Mengecek…

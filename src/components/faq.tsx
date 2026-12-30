@@ -13,11 +13,14 @@ import {
   useReducedMotion,
   type Transition,
 } from "motion/react";
+import { GMark } from "@/components/ui/g-mark";
 import { cn } from "@/lib/utils";
 
-const SEND: Transition = { type: "spring", visualDuration: 0.42, bounce: 0.28 };
-const SHIFT: Transition = { type: "spring", visualDuration: 0.4, bounce: 0.1 };
-const LEAVE: Transition = { duration: 0.16, ease: [0.23, 1, 0.32, 1] };
+// DESIGN_SYSTEM §6.2: tween ease-out under 300ms, no springs (springs are for drag only), exits faster.
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const SEND: Transition = { duration: 0.2, ease: EASE_OUT };
+const SHIFT: Transition = { duration: 0.2, ease: EASE_OUT };
+const LEAVE: Transition = { duration: 0.15, ease: EASE_OUT };
 const INSTANT: Transition = { duration: 0 };
 
 const QUESTION = '[data-slot="faq-question"]';
@@ -33,10 +36,6 @@ export type FaqItem = {
   question: string;
   answer: ReactNode;
 };
-
-function GeromballMark() {
-  return <span className="font-mono text-[13px] font-bold leading-none">G</span>;
-}
 
 type BubbleProps = {
   item: FaqItem;
@@ -67,10 +66,10 @@ function Question({
       transition={reduced ? INSTANT : SHIFT}
       whileTap={reduced ? undefined : { scale: 0.97 }}
       className={cn(
-        "min-h-11 max-w-[85%] cursor-pointer self-start rounded-[18px] rounded-bl-[6px] px-4 py-2.5 text-left text-[15px] leading-[1.4] tracking-[-0.01em] text-[var(--ink-primary)] transition-colors duration-150",
+        "min-h-11 max-w-[85%] cursor-pointer self-start rounded-md rounded-bl-2xs px-4 py-2.5 text-left text-base leading-[1.4] text-ink transition-colors duration-150",
         open
-          ? "bg-[var(--surface-card-raised)] shadow-[inset_0_0_0_1px_var(--border-strong)]"
-          : "bg-[var(--surface-well)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--surface-card-raised)]",
+          ? "bg-raised shadow-[inset_0_0_0_1px_var(--hairline-strong)]"
+          : "bg-well [@media(hover:hover)_and_(pointer:fine)]:hover:bg-raised",
       )}
     >
       {item.question}
@@ -94,11 +93,11 @@ function Answer({
           data-slot="faq-answer"
           layout="position"
           layoutDependency={openId}
-          initial={{ opacity: 0, scale: 0.8, y: 12 }}
+          initial={{ opacity: 0, scale: 0.96, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{
             opacity: 0,
-            scale: 0.9,
+            scale: 0.96,
             transition: reduced ? INSTANT : LEAVE,
           }}
           transition={reduced ? INSTANT : SEND}
@@ -109,14 +108,14 @@ function Answer({
             id={ids.answer}
             role="region"
             aria-labelledby={ids.question}
-            className="max-w-[85%] rounded-[18px] rounded-br-[6px] bg-[var(--faq-accent)] px-4 py-2.5 text-[15px] leading-[1.45] tracking-[-0.01em] text-[var(--faq-accent-ink)]"
+            className="max-w-[85%] rounded-md rounded-br-2xs bg-(--faq-accent) px-4 py-2.5 text-base leading-[1.45] text-(--faq-accent-ink)"
           >
             {item.answer}
           </div>
           {avatar != null && (
             <span
               aria-hidden
-              className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--surface-well)] text-[var(--accent-link)] shadow-[inset_0_0_0_1px_var(--border-strong)] [&>img]:size-full [&>img]:object-cover"
+              className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[inset_0_0_0_1px_var(--hairline-strong)] [&>img]:size-full [&>img]:object-cover"
             >
               {avatar}
             </span>
@@ -145,7 +144,7 @@ export function Faq({
   onValueChange,
   accent = "#22C55E",
   accentInk = "#052E16",
-  avatar = <GeromballMark />,
+  avatar = <GMark size={32} shape="circle" />,
   className,
   style,
   ...props

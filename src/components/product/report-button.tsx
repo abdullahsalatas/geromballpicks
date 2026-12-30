@@ -36,7 +36,7 @@ export function ReportButton({ slug }: { slug: string }) {
 
   if (status === "sent") {
     return (
-      <p role="status" className="text-[13px] text-ink-2">
+      <p role="status" className="text-sm text-ink-2">
         Makasih, laporan kamu sudah masuk. Tim kami cek dalam 1×24 jam.
       </p>
     );
@@ -44,23 +44,20 @@ export function ReportButton({ slug }: { slug: string }) {
 
   if (status === "idle") {
     return (
-      <button type="button" onClick={() => setStatus("open")} className="link min-h-11 cursor-pointer text-[13px]">
+      <button type="button" onClick={() => setStatus("open")} className="link min-h-11 cursor-pointer text-sm">
         Link rusak / harga beda?
       </button>
     );
   }
 
   return (
-    <form onSubmit={submit} className="card flex flex-col gap-3 rounded-[16px] p-4">
+    <form onSubmit={submit} className="card flex flex-col gap-3 rounded-md p-card">
       <fieldset className="flex flex-wrap gap-2">
-        <legend className="mb-2 text-[13px] font-semibold text-ink">Apa yang salah?</legend>
+        <legend className="mb-2 text-sm font-semibold text-ink">Apa yang salah?</legend>
         {KINDS.map((k) => (
           <label
             key={k.value}
-            className={cn(
-              "inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-semibold has-[:focus-visible]:shadow-[var(--focus-ring)]",
-              kind === k.value ? "border-[var(--accent-tint-border)] bg-accent-tint text-accent-link" : "border-specular bg-subtle text-ink-2",
-            )}
+            className="chip"
           >
             <input type="radio" name="kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} className="sr-only" />
             {k.label}
@@ -76,21 +73,21 @@ export function ReportButton({ slug }: { slug: string }) {
         onChange={(e) => setNote(e.target.value)}
         maxLength={300}
         placeholder="Catatan singkat (opsional), misal harga di toko Rp 599.000"
-        className="field text-[14px]"
+        className="field text-md"
       />
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={status === "sending"} className="btn btn-light grid">
+        <button type="submit" disabled={status === "sending"} className="btn btn-light btn-md grid">
           <span className={cn("[grid-area:1/1]", status === "sending" && "invisible")}>Kirim laporan</span>
           <span aria-hidden className={cn("[grid-area:1/1]", status !== "sending" && "invisible")}>
             Mengirim…
           </span>
         </button>
-        <button type="button" onClick={() => setStatus("idle")} className="min-h-11 cursor-pointer text-[13px] font-semibold text-ink-2">
+        <button type="button" onClick={() => setStatus("idle")} className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-ink-2 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
           Batal
         </button>
       </div>
       {status === "error" && (
-        <p role="alert" className="text-[13px] text-quarantine">
+        <p role="alert" className="text-sm text-quarantine">
           Gagal mengirim. Coba lagi sebentar ya.
         </p>
       )}

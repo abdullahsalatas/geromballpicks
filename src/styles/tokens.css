@@ -1,8 +1,13 @@
 /*
  * GEROMBALL Picks — semantic design tokens.
- * Source of truth: DESIGN_SYSTEM.md §0A (Dark Mode + Green accent, locked 23 Dec 2026)
- * plus the micro-craft tokens from §2 (radius, focus, motion). Components consume these
- * through Tailwind @theme utilities (bg-card, text-ink-2, …) or var(--token) — never raw hex.
+ * Source of truth: DESIGN_SYSTEM.md §0A (Dark Mode + Green accent, locked 23 Dec 2026) and
+ * §2 (spacing, radius, hairline, elevation, state, type tokens — Waves 1–2, 30 Dec 2026).
+ * Components consume these through Tailwind utilities (bg-card, rounded-md, text-sm, p-card, …)
+ * or var(--token) — never raw hex/rgb.
+ *
+ * Two blocks:
+ *   :root          colour, hairline, shadow, state, motion tokens (mapped to utilities in globals.css @theme inline)
+ *   @theme static  scale tokens that ARE Tailwind theme keys (radius, type, tracking, leading, spacing roles)
  */
 :root {
   color-scheme: dark;
@@ -16,21 +21,41 @@
   --folder-tab: #26262b;
   --folder-back: #1e1e22;
   --folder-card-edge: #2a2a2f;
-  --border-specular: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Hairlines (DESIGN_SYSTEM §2.3): three white opacities, one name each */
+  --hairline: rgba(255, 255, 255, 0.08);        /* structure on every card */
+  --hairline-panel: rgba(255, 255, 255, 0.12);  /* floating panels (nav panel, testimony card) */
+  --hairline-strong: rgba(255, 255, 255, 0.14); /* portraits, outlined pills, ghost buttons, hover lift */
+  --hairline-accent: var(--accent-tint-border); /* selected/active tint edge, focused field */
+  /* Legacy aliases (kept so older call sites resolve to the same literal) */
+  --border-specular: var(--hairline);
+  --border-strong: var(--hairline-strong);
+  --glass-panel-border: var(--hairline-panel);
+  /* Border-width roles: 1 structure · 1.5 rank emphasis · 2 photo-on-photo · 3 range thumb */
+  --border-w: 1px;
+  --border-w-rank: 1.5px;
+  --border-w-photo: 2px;
+  --border-w-thumb: 3px;
 
   /* Dark Liquid Glass */
   --glass-bg: rgba(26, 26, 30, 0.78);
-  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-edge: var(--hairline-strong);
   --glass-soft: rgba(26, 26, 30, 0.6);
   --shadow-glass: 0 1px 0 var(--glass-edge) inset, 0 10px 28px rgba(0, 0, 0, 0.5);
   /* Mega-menu dropdown panel + floating testimony card (denser frost than the nav shell) */
   --glass-panel: rgba(20, 20, 24, 0.92);
-  --glass-panel-border: rgba(255, 255, 255, 0.12);
   --shadow-panel: 0 1px 0 var(--glass-edge) inset, 0 24px 60px rgba(0, 0, 0, 0.55);
-  --surface-hover: rgba(255, 255, 255, 0.06);
   --surface-float: rgba(22, 22, 26, 0.95);
   --shadow-float-card: 0 1px 0 var(--glass-edge) inset, 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+
+  /* Interactive states (DESIGN_SYSTEM §3.4) */
+  --state-hover: rgba(255, 255, 255, 0.06);
+  --state-pressed: rgba(255, 255, 255, 0.1);
+  --state-disabled-opacity: 0.5;
+  --target-fine: 36px;  /* chips, Beli, nav pills on fine pointers */
+  --target-dense: 40px; /* dense desktop icon buttons */
+  --target-touch: 44px; /* every control on coarse pointers */
+  --target-hero: 46px;  /* home hero CTA only */
 
   /* Ink */
   --ink-primary: #f5f5f7;
@@ -38,7 +63,7 @@
   --ink-muted: #71717a;
   --ink-inverse: #09090b;
 
-  /* Green accent */
+  /* Green accent. --accent-bright = every SELECTED state; --accent = the Beli action. */
   --accent: #22c55e;
   --accent-bright: #30d158;
   --accent-link: #4ade80;
@@ -62,12 +87,20 @@
   --accent-quarantine: #ff453a;
   --accent-quarantine-soft: rgba(255, 69, 58, 0.14);
 
-  /* Elevation */
+  /* Elevation ladder (DESIGN_SYSTEM §2.4): borders = structure, shadows = elevation */
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.45);
   --shadow-row: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-row-top: 0 10px 28px rgba(0, 0, 0, 0.5);
   --shadow-accent: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 12px 32px rgba(34, 197, 94, 0.22);
-  --shadow-float: 0 0 0 1px var(--border-specular), 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-cta: 0 8px 24px var(--accent-glow);
+  --shadow-float: 0 0 0 1px var(--hairline), 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-thumb: 4px 6px 20px rgba(0, 0, 0, 0.5);
+  --shadow-thumb-accent: -4px 6px 22px rgba(34, 197, 94, 0.22), 0 8px 18px rgba(0, 0, 0, 0.5);
+  --shadow-portrait: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-preview: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-folder-back: 0 8px 22px rgba(0, 0, 0, 0.4);
+  --shadow-folder-card: 0 8px 20px rgba(0, 0, 0, 0.55);
+  --shadow-range-thumb: 0 2px 10px rgba(5, 46, 22, 0.35);
   --outline-image: rgba(255, 255, 255, 0.08);
   --scrim: rgba(0, 0, 0, 0.62);
 
@@ -76,20 +109,24 @@
     radial-gradient(640px 460px at 20% 0%, rgba(34, 197, 94, 0.2) 0%, rgba(6, 78, 59, 0.3) 42%, rgba(9, 9, 11, 0) 76%),
     radial-gradient(580px 440px at 90% 56%, rgba(6, 78, 59, 0.46) 0%, rgba(6, 78, 59, 0.14) 48%, rgba(9, 9, 11, 0) 78%),
     linear-gradient(180deg, #0a0e0c 0%, #09090b 100%);
+  --hero-vignette: radial-gradient(900px 520px at 85% 10%, rgba(9, 9, 11, 0.55), transparent 70%);
   --budget-gradient: linear-gradient(155deg, #4ade80 0%, #22c55e 52%, #1db954 100%);
   --photo-ring-gradient: linear-gradient(135deg, rgba(48, 209, 88, 0.55) 0%, #064e3b 100%);
 
   /* Focus */
   --focus-ring: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--accent-link);
 
-  /* Radius */
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-row: 18px;
-  --radius-xl: 20px;
-  --radius-bento: 24px;
+  /* Raw 4pt spacing scale (= Tailwind's numeric spacing: p-1 = --space-1 …) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
 
   /* Motion (Emil) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -101,4 +138,82 @@
   --dur-menu-out: 150ms;
   --dur-overlay: 260ms;
   --dur-fan: 240ms;
+}
+
+/*
+ * Scale tokens that are Tailwind theme keys. `static` = always emitted on :root, so component CSS
+ * can use var(--radius-sm) / var(--text-sm) too. Tailwind's default radius and type scales are
+ * cleared so only these tiers exist.
+ */
+@theme static {
+  /* Radius tiers (DESIGN_SYSTEM §2.2) */
+  --radius-*: initial;
+  --radius-2xs: 6px;        /* kbd, tiny focus shapes, chat-bubble tail */
+  --radius-xs: 10px;        /* 40–48px icon tiles & thumbs, folder tab/cards */
+  --radius-sm: 14px;        /* product photos 64–82px, portraits, panel rows (22 − 8), fields */
+  --radius-md: 18px;        /* ranked rows, compact cards, empty states, inner wells, FAQ bubbles */
+  --radius-lg: 20px;        /* folders (locked), sticky filter bars, tables */
+  --radius-panel: 22px;     /* nav mega panel (locked, concentric with 14 rows + 8 padding) */
+  --radius-xl: 24px;        /* bento/feature cards, closer bars, sheets, dialogs, testimony, budget */
+  --radius-folder-sm: 16px; /* locked mobile folder flap only */
+
+  /* Type scale (DESIGN_SYSTEM §4). Size only: line-height stays inherited unless a leading-* is set. */
+  --text-*: initial;
+  --text-2xs: 11px;       /* badges, range labels, count pills, +N disc */
+  --text-xs: 12.5px;      /* meta, roles, context lines */
+  --text-sm: 13px;        /* UI default: chips, buttons, links, nav pills, vouch lines */
+  --text-md: 14px;        /* list titles, body small */
+  --text-base: 15px;      /* body, row titles, section taglines */
+  --text-input: 16px;     /* text inputs only (stops iOS focus zoom) */
+  --text-lg: 17px;        /* lead, quote, rank #1 */
+  --text-xl: 20px;        /* H2 section, detail price */
+  --text-2xl: 26px;       /* H2 /about, card titles */
+  --text-3xl: 34px;       /* H1 mobile, every non-home route */
+  --text-4xl: 52px;       /* H1 desktop, every non-home route */
+  /* Locked exceptions, named so no component hand-types a size */
+  --text-display: 64px;   /* home hero headline desktop */
+  --text-display-sm: 27px;/* home hero headline mobile */
+  --text-stat-sm: 30px;   /* hero stat mobile (mono) */
+  --text-stat: 46px;      /* hero stat desktop, /about stat mobile (mono) */
+  --text-stat-lg: 64px;   /* /about stat desktop (mono) */
+  --text-budget: 36px;    /* budget figure desktop */
+  --text-budget-sm: 30px; /* budget figure mobile stack */
+  --text-budget-row: 22px;/* budget figure mobile hero row */
+  --text-folder: 14px;    /* folder flap name */
+  --text-folder-meta: 11.5px; /* folder flap role + Buka Locker */
+
+  /* Tracking (3 tokens + the locked hero value) */
+  --tracking-tight: -0.02em;    /* ≤ 20px headings, row titles */
+  --tracking-tighter: -0.03em;  /* 26–34px headings, budget figure */
+  --tracking-display: -0.04em;  /* ≥ 46px headings & stats */
+  --tracking-hero: -0.036em;    /* locked home hero headline */
+
+  /* Leading */
+  --leading-display: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.5;
+
+  /* Layout + spacing roles (DESIGN_SYSTEM §2.1) */
+  --container-page: 1440px;
+  --spacing-gutter-sm: 20px;  /* < 768 (DESIGN_SYSTEM §8.4) */
+  --spacing-gutter-md: 40px;  /* ≥ 768 */
+  --spacing-gutter-lg: 100px; /* ≥ 1280 */
+  --spacing-page-top: 16px;   /* first block under the header, every non-home route */
+  --spacing-page-top-md: 32px;
+  --spacing-stack: 12px;      /* section header → content */
+  --spacing-rows: 10px;       /* ranked row stack */
+  --spacing-group: 32px;      /* between related blocks in a beat (not "block": inline-block would pick it up as inline-size) */
+  --spacing-section-sm: 40px; /* between beats, mobile */
+  --spacing-section: 48px;    /* between beats */
+  --spacing-page-end: 64px;   /* last block → footer */
+  /* Padding tiers */
+  --spacing-tight: 12px;      /* AltCard, spotlight body */
+  --spacing-card: 20px;       /* standard card, empty state, sheet body, closer mobile */
+  --spacing-feature: 24px;    /* bento / feature cards */
+  --spacing-feature-lg: 32px; /* bento / feature cards ≥ md */
+  --spacing-bar: 10px;        /* sticky filter bars */
+  --spacing-row-x: 18px;      /* ranked row desktop (82px photo math) */
+  --spacing-row-y: 13px;
+  --spacing-closer-x: 28px;   /* closer bars ≥ md */
+  --spacing-closer-y: 24px;
 }

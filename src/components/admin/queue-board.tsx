@@ -39,7 +39,7 @@ function Check({ pass }: { pass: boolean }) {
 
 /** Photo, or a quiet initial plate for intake/radar items that have no allowlisted photo yet. */
 function Thumb({ item, size }: { item: Pick<QueueItemView, "image" | "name">; size: 44 | 72 }) {
-  const cls = size === 44 ? "size-11 rounded-[10px]" : "size-[72px] rounded-[14px]";
+  const cls = size === 44 ? "size-11 rounded-xs" : "size-[72px] rounded-sm";
   if (!item.image) {
     return (
       <span aria-hidden className={cn("photo flex shrink-0 items-center justify-center font-bold text-ink-3", cls, size === 44 ? "text-[15px]" : "text-[22px]")}>
@@ -57,7 +57,7 @@ function MixMeter({ item }: { item: QueueItemView }) {
   const afterShare = afterTalent / afterTotal;
   const inBand = afterShare >= 0.6 - 1e-9 && afterShare <= 0.7 + 1e-9;
   return (
-    <section aria-labelledby={`mix-${item.id}`} className="card rounded-[18px] p-4">
+    <section aria-labelledby={`mix-${item.id}`} className="card rounded-md p-4">
       <div className="flex items-baseline justify-between gap-2">
         <h3 id={`mix-${item.id}`} className="text-[14px] font-bold">
           Mix kategori {CATEGORY[item.category]}
@@ -132,7 +132,7 @@ function Actions({ item }: { item: QueueItemView }) {
   }
 
   const btn = (action: "approve" | "reject" | "displace" | "edit", label: string, cls: string, disabled = false) => (
-    <button type="button" onClick={() => act(action)} disabled={disabled || pending !== null} className={cn("btn grid min-h-11 text-[14px]", cls)}>
+    <button type="button" onClick={() => act(action)} disabled={disabled || pending !== null} className={cn("btn btn-lg grid", cls)}>
       <span className={cn("[grid-area:1/1]", pending === action && "invisible")}>{label}</span>
       <span aria-hidden className={cn("[grid-area:1/1]", pending !== action && "invisible")}>
         Menyimpan…
@@ -141,7 +141,7 @@ function Actions({ item }: { item: QueueItemView }) {
   );
 
   return (
-    <section aria-label="Keputusan editor" className="card-raised sticky bottom-3 flex flex-col gap-3 rounded-[20px] p-4">
+    <section aria-label="Keputusan editor" className="card-raised sticky bottom-3 flex flex-col gap-3 rounded-md p-4">
       {editing && (
         <div className="grid gap-3 md:grid-cols-[1fr_160px]">
           <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-ink-2">
@@ -150,7 +150,7 @@ function Actions({ item }: { item: QueueItemView }) {
           </label>
           <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-ink-2">
             Harga (Rp)
-            <input className="field mono text-[14px]" inputMode="numeric" value={edits.priceIdr} onChange={(e) => setEdits({ ...edits, priceIdr: Number(e.target.value.replace(/\D/g, "")) || 0 })} />
+            <input className="field mono text-[14px] font-medium" inputMode="numeric" value={edits.priceIdr} onChange={(e) => setEdits({ ...edits, priceIdr: Number(e.target.value.replace(/\D/g, "")) || 0 })} />
           </label>
           <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-ink-2 md:col-span-2">
             Vouch 1 kalimat
@@ -182,7 +182,7 @@ function Actions({ item }: { item: QueueItemView }) {
         {editing ? (
           btn("edit", "Simpan edit", "btn-ghost")
         ) : (
-          <button type="button" onClick={() => setEditing(true)} className="btn btn-ghost min-h-11 text-[14px]">
+          <button type="button" onClick={() => setEditing(true)} className="btn btn-ghost btn-lg">
             Edit
           </button>
         )}
@@ -205,7 +205,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
 
   if (!item) {
     return (
-      <div className="card mx-auto mt-10 max-w-md rounded-[24px] p-6 text-center">
+      <div className="card mx-auto mt-10 max-w-md rounded-xl p-6 text-center">
         <h1 className="text-[20px] font-bold">Antrean kosong</h1>
         <p className="mt-2 text-[14px] text-ink-2">Belum ada kandidat baru dari radar minggu ini.</p>
         <a href="/admin/intake" className="link mt-3 inline-flex min-h-11 items-center">
@@ -220,7 +220,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-baseline gap-3">
           <h1 className="text-[22px] font-bold tracking-[-0.02em]">Taste Gate</h1>
-          <span className="mono text-[13px] text-ink-2">{items.length} kandidat</span>
+          <span className="mono text-[13px] font-medium text-ink-2">{items.length} kandidat</span>
         </div>
         <AdminNav current="queue" />
       </header>
@@ -234,7 +234,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
                   onClick={() => setSelected(c.id)}
                   aria-current={c.id === item.id ? "true" : undefined}
                   className={cn(
-                    "flex w-full cursor-pointer items-center gap-3 rounded-[16px] border p-2.5 text-left",
+                    "flex w-full cursor-pointer items-center gap-3 rounded-md border p-2.5 text-left",
                     c.id === item.id ? "border-[var(--accent-tint-border)] bg-raised" : "border-specular bg-card [@media(hover:hover)_and_(pointer:fine)]:hover:border-strong",
                   )}
                 >
@@ -258,7 +258,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
         </aside>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <header className="card flex flex-col gap-4 rounded-[20px] p-4 md:flex-row md:items-center">
+          <header className="card flex flex-col gap-4 rounded-md p-4 md:flex-row md:items-center">
             <Thumb item={item} size={72} />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -282,7 +282,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
           </header>
 
           {item.decision && (
-            <p role="status" className="rounded-[14px] bg-well px-4 py-3 text-[13px] text-ink-2">
+            <p role="status" className="rounded-sm bg-well px-4 py-3 text-[13px] text-ink-2">
               Keputusan terakhir: <strong className="text-ink">{ACTION_LABEL[item.decision.action]}</strong>
               {item.decision.displaceSlug ? ` ${item.decision.displaceSlug}` : ""} pada {formatDateId(item.decision.at.slice(0, 10))}
               {item.decision.note ? `. Catatan: ${item.decision.note}` : "."}
@@ -290,7 +290,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
           )}
 
           <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
-            <section aria-labelledby={`gates-${item.id}`} className="card rounded-[18px] p-4">
+            <section aria-labelledby={`gates-${item.id}`} className="card rounded-md p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 id={`gates-${item.id}`} className="text-[14px] font-bold">
                   {item.origin === "talent" ? "Kesiapan Talent Pick" : "4 gate anti over-dumping"}
@@ -299,7 +299,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
               </div>
               <ul className="mt-3 grid gap-2.5 md:grid-cols-2">
                 {item.gates.map((g) => (
-                  <li key={g.key} className="flex items-start gap-2.5 rounded-[12px] bg-well p-3">
+                  <li key={g.key} className="flex items-start gap-2.5 rounded-sm bg-well p-3">
                     <Check pass={g.pass} />
                     <span className="min-w-0">
                       <span className="block text-[13px] font-semibold">{g.label}</span>
@@ -310,15 +310,15 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
               </ul>
               {item.origin === "netizen" && (
                 <dl className="mt-3 grid gap-2 text-[12.5px] md:grid-cols-3">
-                  <div className="rounded-[12px] bg-well p-3">
+                  <div className="rounded-sm bg-well p-3">
                     <dt className="text-ink-2">Toko resmi</dt>
                     <dd className="mt-0.5 font-semibold">{item.storeCheck.officialStore ?? "Belum ada"}</dd>
                   </div>
-                  <div className="rounded-[12px] bg-well p-3">
+                  <div className="rounded-sm bg-well p-3">
                     <dt className="text-ink-2">Harga vs nilai</dt>
                     <dd className="mt-0.5">{item.storeCheck.priceToValue}</dd>
                   </div>
-                  <div className="rounded-[12px] bg-well p-3">
+                  <div className="rounded-sm bg-well p-3">
                     <dt className="text-ink-2">Reputasi</dt>
                     <dd className="mt-0.5">{item.storeCheck.reputation}</dd>
                   </div>
@@ -329,17 +329,17 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
           </div>
 
           {item.origin === "talent" ? (
-            <section aria-labelledby={`vouch-${item.id}`} className="card rounded-[18px] p-4">
+            <section aria-labelledby={`vouch-${item.id}`} className="card rounded-md p-4">
               <h3 id={`vouch-${item.id}`} className="text-[14px] font-bold text-verified">
                 Vouch {item.talent?.name ?? "talent"}
               </h3>
-              <blockquote className="mt-3 rounded-[12px] bg-well p-3 text-[14px] leading-relaxed">“{item.suggestedVouch}”</blockquote>
+              <blockquote className="mt-3 rounded-sm bg-well p-3 text-[14px] leading-relaxed">“{item.suggestedVouch}”</blockquote>
               <dl className="mt-3 grid gap-2 text-[12.5px] md:grid-cols-2">
-                <div className="rounded-[12px] bg-well p-3">
+                <div className="rounded-sm bg-well p-3">
                   <dt className="text-ink-2">Episode atau clip</dt>
                   <dd className="mt-0.5 font-semibold">{item.episode ?? "Belum ada"}</dd>
                 </div>
-                <div className="rounded-[12px] bg-well p-3">
+                <div className="rounded-sm bg-well p-3">
                   <dt className="text-ink-2">Skip kalau</dt>
                   <dd className="mt-0.5">{item.skipIf ?? "Belum ada"}</dd>
                 </div>
@@ -347,7 +347,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
             </section>
           ) : (
             <div className="grid gap-4 xl:grid-cols-2">
-              <section aria-labelledby={`praise-${item.id}`} className="card rounded-[18px] p-4">
+              <section aria-labelledby={`praise-${item.id}`} className="card rounded-md p-4">
                 <h3 id={`praise-${item.id}`} className="text-[14px] font-bold text-verified">
                   Bukti positif ({item.praise.length})
                 </h3>
@@ -356,11 +356,11 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
                 ) : (
                   <ul className="mt-3 flex flex-col gap-2">
                     {item.praise.map((p) => (
-                      <li key={p.url + p.handle} className="rounded-[12px] bg-well p-3">
+                      <li key={p.url + p.handle} className="rounded-sm bg-well p-3">
                         <p className="text-[13px] leading-relaxed">“{p.text}”</p>
                         <p className="mt-1.5 flex flex-wrap justify-between gap-2 text-[12px] text-ink-2">
                           <span>
-                            {p.handle}, {PLATFORM[p.platform]}, {formatDateId(p.postedAt.slice(0, 10))}, substansi <span className="mono">{p.substance}</span>
+                            {p.handle}, {PLATFORM[p.platform]}, {formatDateId(p.postedAt.slice(0, 10))}, substansi <span className="mono font-medium">{p.substance}</span>
                           </span>
                           <a href={p.url} target="_blank" rel="noopener noreferrer" className="link">
                             Sumber ↗
@@ -372,7 +372,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
                 )}
               </section>
 
-              <section aria-labelledby={`flags-${item.id}`} className="rounded-[18px] border border-[var(--accent-quarantine-soft)] bg-[var(--accent-quarantine-soft)] p-4">
+              <section aria-labelledby={`flags-${item.id}`} className="rounded-md border border-quarantine/40 bg-quarantine-soft p-4">
                 <h3 id={`flags-${item.id}`} className="text-[14px] font-bold text-quarantine">
                   Red flag: nyesel, zonk, buzzer
                 </h3>
@@ -381,7 +381,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
                 </p>
                 <ul className="mt-3 flex flex-col gap-2">
                   {item.regret.map((r) => (
-                    <li key={r.url + r.handle} className="rounded-[12px] bg-card p-3">
+                    <li key={r.url + r.handle} className="rounded-sm bg-card p-3">
                       <p className="text-[13px] leading-relaxed">“{r.text}”</p>
                       <p className="mt-1.5 flex justify-between gap-2 text-[12px] text-ink-2">
                         <span>
@@ -394,7 +394,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
                     </li>
                   ))}
                   {item.quarantined.map((q, i) => (
-                    <li key={q.handle + i} className="rounded-[12px] bg-card p-3">
+                    <li key={q.handle + i} className="rounded-sm bg-card p-3">
                       <p className="text-[13px] leading-relaxed text-ink-2 line-through decoration-[var(--accent-quarantine)]">“{q.text}”</p>
                       <p className="mt-1.5 text-[12px] text-quarantine">
                         {q.handle}, {PLATFORM[q.platform]}: {q.reasons.join(", ")}
@@ -407,12 +407,12 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
             </div>
           )}
 
-          <section aria-labelledby={`opt-${item.id}`} className="card overflow-x-auto rounded-[18px] p-4">
+          <section aria-labelledby={`opt-${item.id}`} className="card overflow-x-auto rounded-md p-4">
             <h3 id={`opt-${item.id}`} className="text-[14px] font-bold">
               Affiliate Route Optimizer
             </h3>
             {item.capTraps.map((t) => (
-              <p key={t} role="alert" className="mt-2 rounded-[12px] bg-captrap-soft px-3 py-2 text-[13px] text-captrap">
+              <p key={t} role="alert" className="mt-2 rounded-sm bg-captrap-soft px-3 py-2 text-[13px] text-captrap">
                 ⚠ Cap trap: {t}
               </p>
             ))}
@@ -432,7 +432,7 @@ export function QueueBoard({ items }: { items: QueueItemView[] }) {
                     <td className="py-2.5 font-semibold">{r.label}</td>
                     <td className="py-2.5 text-ink-2">{r.formula}</td>
                     <td className="mono py-2.5 text-right font-bold">{formatRupiah(r.payoutIdr)}</td>
-                    <td className="mono py-2.5 text-right">{r.yieldPct}%</td>
+                    <td className="mono py-2.5 text-right font-medium">{r.yieldPct}%</td>
                     <td className="py-2.5 pl-4">
                       <span className="flex flex-wrap gap-1.5">
                         {r.primary && <span className="rounded-full bg-verified-soft px-2 py-0.5 text-[11px] font-bold text-verified">Utama</span>}

@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ export function TalentLockerFolder({
       href={`/talent/${slug}`}
       data-featured={featured || undefined}
       aria-label={`Buka locker ${name}, ${count} picks`}
-      className={cn("folder group relative flex h-[172px] flex-col justify-end rounded-[20px] md:h-[186px]", className)}
+      className={cn("folder group relative flex h-[172px] flex-col justify-end rounded-lg md:h-[186px]", className)}
     >
       <span aria-hidden className="folder-tab" />
       <span aria-hidden className="folder-back" />
@@ -54,31 +55,34 @@ export function TalentLockerFolder({
           </span>
         );
       })}
-      <span className="glass relative z-10 flex h-[76px] items-stretch gap-2.5 rounded-[16px] p-2.5 md:h-[90px] md:gap-3 md:rounded-[20px] md:p-[13px] md:pl-[13px]">
+      <span className="glass relative z-10 flex h-[76px] items-stretch gap-2.5 rounded-folder-sm p-2.5 md:h-[90px] md:gap-3 md:rounded-lg md:p-[13px]">
         <Image
           src={portrait}
           alt=""
           width={60}
           height={64}
           sizes="60px"
-          className="h-14 w-[52px] shrink-0 rounded-[14px] border border-strong object-cover shadow-[0_4px_12px_rgba(0,0,0,0.45)] md:h-16 md:w-[60px]"
+          className="h-14 w-[52px] shrink-0 rounded-sm border border-strong object-cover shadow-portrait md:h-16 md:w-[60px]"
         />
         <span className="flex min-w-0 flex-1 flex-col justify-between">
           <span className="flex items-start justify-between gap-2">
             <span className="min-w-0">
-              <span className="block truncate text-[14px] font-bold leading-tight tracking-[-0.015em] text-ink">{name}</span>
-              <span className="mt-0.5 block truncate text-[11.5px] text-ink-2">{role}</span>
+              <span className="block truncate text-folder font-bold leading-tight tracking-tight text-ink">{name}</span>
+              <span className="mt-0.5 block truncate text-folder-meta text-ink-2">{role}</span>
             </span>
             <span
               className={cn(
-                "mono shrink-0 rounded-full px-[9px] py-1 text-[11px] font-bold",
+                "mono shrink-0 rounded-full px-[9px] py-1 text-2xs font-bold",
                 featured ? "bg-accent-bright text-accent-ink" : "bg-well text-ink-2",
               )}
             >
               {count} picks
             </span>
           </span>
-          <span className="text-[11.5px] font-semibold text-accent-link">Buka Locker →</span>
+          <span className="inline-flex items-center gap-1 text-folder-meta font-semibold text-accent-link">
+            Buka Locker
+            <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
+          </span>
         </span>
       </span>
     </Link>

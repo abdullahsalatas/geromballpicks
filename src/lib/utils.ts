@@ -10,13 +10,17 @@ export function formatRupiah(n: number): string {
   return `Rp ${Math.round(n).toLocaleString("id-ID")}`;
 }
 
-/** Compact mobile price: "Rp 649K", "Rp 4,29Jt". */
+/**
+ * Compact price with the same rb/jt units as the locked tier labels: "Rp 649rb", "Rp 4,29jt".
+ * Floored (thousands, or millions to 2 decimals) so a compact price never reads higher than the real one.
+ */
 export function formatRupiahCompact(n: number): string {
-  if (n >= 1_000_000) {
+  const rb = Math.floor(n / 1000);
+  if (rb >= 1000) {
     const jt = Math.floor((n / 1_000_000) * 100) / 100;
-    return `Rp ${jt.toLocaleString("id-ID", { maximumFractionDigits: 2 })}Jt`;
+    return `Rp ${jt.toLocaleString("id-ID", { maximumFractionDigits: 2 })}jt`;
   }
-  return `Rp ${Math.round(n / 1000)}K`;
+  return `Rp ${rb}rb`;
 }
 
 export function formatTimestamp(sec: number): string {

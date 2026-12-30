@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { container } from "@/lib/layout";
+import { cn } from "@/lib/utils";
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto mt-16 w-full max-w-[1440px] border-t border-specular px-5 py-10 text-[13px] text-ink-2 md:px-10 xl:px-[100px]">
+    <footer className={cn(container, "mt-page-end border-t border-specular py-10 text-sm text-ink-2")}>
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div className="max-w-md">
           <p className="font-bold text-ink">GEROMBALL Picks</p>
@@ -21,7 +23,7 @@ export function SiteFooter() {
             ["/about", "Cara kami kurasi"],
             ["/about#faq", "FAQ"],
           ].map(([href, label]) => (
-            <Link key={href} href={href!} className="inline-flex min-h-9 items-center [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
+            <Link key={href} href={href!} className="inline-flex min-h-9 items-center pointer-coarse:min-h-11 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
               {label}
             </Link>
           ))}

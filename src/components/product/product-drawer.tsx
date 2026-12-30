@@ -1,9 +1,11 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ProductView } from "@/domains/catalog/view";
 import { track } from "@/lib/client/telemetry";
+import { CloseButton } from "@/components/ui/close-button";
 import type { BuyAttribution } from "./buy-link";
 import { ProductDetail } from "./product-detail";
 
@@ -48,23 +50,15 @@ export function ProductDrawerProvider({ children }: { children: ReactNode }) {
         }}
       >
         {state && (
-          <div className="flex h-full flex-col overflow-hidden border-l border-specular bg-card max-md:rounded-t-[24px] max-md:border-t max-md:border-l-0">
-            <div className="flex items-center justify-between gap-3 border-b border-specular px-5 py-3">
-              <Link href={`/p/${state.product.slug}`} className="link inline-flex min-h-11 items-center text-[13px]">
-                Buka halaman lengkap →
+          <div className="flex h-full flex-col overflow-hidden border-l border-specular bg-card max-md:rounded-t-xl max-md:border-t max-md:border-l-0">
+            <div className="flex items-center justify-between gap-3 border-b border-specular py-2 pr-3 pl-5">
+              <Link href={`/p/${state.product.slug}`} className="link inline-flex min-h-11 items-center gap-1 text-sm">
+                Buka halaman lengkap
+                <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
               </Link>
-              <button
-                type="button"
-                onClick={close}
-                aria-label="Tutup detail produk"
-                className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-well text-ink-2 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink"
-              >
-                <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="M4 4l8 8M12 4l-8 8" />
-                </svg>
-              </button>
+              <CloseButton onClick={close} label="Tutup detail produk" />
             </div>
-            <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-10" id="drawer-title-wrap">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-card pt-card pb-10" id="drawer-title-wrap">
               <span id="drawer-title" className="sr-only">
                 Detail {state.product.name}
               </span>

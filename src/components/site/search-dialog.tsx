@@ -1,5 +1,6 @@
 "use client";
 
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import { searchCatalog } from "@/domains/catalog/search";
@@ -7,6 +8,7 @@ import type { SearchEntry } from "@/domains/catalog/view";
 import { track } from "@/lib/client/telemetry";
 import { cn, formatRupiah } from "@/lib/utils";
 import { ProductPhoto } from "@/components/product/product-photo";
+import { CloseButton } from "@/components/ui/close-button";
 
 type ReqStatus = "idle" | "sending" | "sent" | "error";
 
@@ -33,7 +35,7 @@ function RequestForm({ query }: { query: string }) {
 
   if (status === "sent") {
     return (
-      <p role="status" className="text-[14px] text-ink-2">
+      <p role="status" className="text-md text-ink-2">
         Siap, “{query}” masuk daftar cek tim kami. Kalau lolos kurasi, bakal muncul di sini.
       </p>
     );
@@ -42,21 +44,21 @@ function RequestForm({ query }: { query: string }) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
       <div>
-        <p className="text-[15px] font-bold">Belum ada? Request buat kita cek</p>
-        <p className="mt-1 text-[13px] text-ink-2">Kami cek dulu ke talent dan warganet sebelum masuk daftar.</p>
+        <p className="text-base font-bold">Belum ada? Request buat kita cek</p>
+        <p className="mt-1 text-sm text-ink-2">Kami cek dulu ke talent dan warganet sebelum masuk daftar.</p>
       </div>
-      <label htmlFor={contactId} className="text-[13px] font-semibold text-ink-2">
+      <label htmlFor={contactId} className="text-sm font-semibold text-ink-2">
         Email atau @IG buat dikabarin (opsional)
       </label>
       <input id={contactId} value={contact} onChange={(e) => setContact(e.target.value)} maxLength={120} className="field" placeholder="nama@email.com" autoComplete="email" />
-      <button type="submit" disabled={status === "sending" || query.trim().length < 2} className="btn btn-buy grid min-h-11 self-start px-6 text-[14px]">
+      <button type="submit" disabled={status === "sending" || query.trim().length < 2} className="btn btn-buy btn-lg grid self-start">
         <span className={cn("[grid-area:1/1]", status === "sending" && "invisible")}>Request “{query.trim().slice(0, 24)}”</span>
         <span aria-hidden className={cn("[grid-area:1/1]", status !== "sending" && "invisible")}>
           Mengirim…
         </span>
       </button>
       {status === "error" && (
-        <p role="alert" className="text-[13px] text-quarantine">
+        <p role="alert" className="text-sm text-quarantine">
           Gagal mengirim. Coba lagi sebentar ya.
         </p>
       )}
@@ -97,12 +99,10 @@ export function SearchDialog({ index, open, onClose }: { index: SearchEntry[]; o
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[76vh] flex-col overflow-hidden rounded-[24px] border border-specular bg-card shadow-float max-md:h-full max-md:max-h-none max-md:rounded-b-none">
-        <div className="flex items-center gap-3 border-b border-specular px-4 py-3">
-          <svg aria-hidden viewBox="0 0 20 20" className="size-5 shrink-0 text-ink-2" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="9" cy="9" r="6" />
-            <path d="m14 14 4 4" strokeLinecap="round" />
-          </svg>
+      <div className="flex max-h-[76vh] flex-col overflow-hidden rounded-xl border border-specular bg-card shadow-float max-md:h-full max-md:max-h-none max-md:rounded-b-none">
+        {/* Focus cue lives on the row (MPB-12): the bottom hairline turns --accent-link while the field is focused. */}
+        <div className="flex items-center gap-3 border-b border-specular py-2 pr-2 pl-4 transition-colors duration-[var(--dur-hover)] focus-within:border-b-(color:--accent-link)">
+          <Search aria-hidden className="size-5 shrink-0 text-ink-2" strokeWidth={2} />
           <input
             ref={inputRef}
             type="search"
@@ -113,19 +113,17 @@ export function SearchDialog({ index, open, onClose }: { index: SearchEntry[]; o
             aria-controls={listId}
             autoComplete="off"
             enterKeyHint="search"
-            className="min-h-11 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 focus-visible:shadow-none"
+            className="min-h-11 min-w-0 flex-1 bg-transparent text-input text-ink caret-accent-link outline-none placeholder:text-ink-3 focus-visible:shadow-none"
           />
-          <button type="button" onClick={onClose} className="min-h-11 cursor-pointer rounded-full px-3 text-[13px] font-semibold text-ink-2">
-            Tutup
-          </button>
+          <CloseButton onClick={onClose} label="Tutup pencarian" />
         </div>
         <div className="overflow-y-auto overscroll-contain p-3">
           {deferred.trim().length < 2 && (
             <div className="p-2">
-              <p className="mb-2 text-[13px] font-semibold text-ink-2">Coba cari</p>
+              <p className="mb-2 text-sm font-semibold text-ink-2">Coba cari</p>
               <div className="flex flex-wrap gap-2">
                 {["botol minum", "bantal", "headphone", "sepatu lokal", "kaos adem", "jam tangan"].map((s) => (
-                  <button key={s} type="button" onClick={() => setQuery(s)} className="pill min-h-9 cursor-pointer px-3.5 text-[13px] text-ink">
+                  <button key={s} type="button" onClick={() => setQuery(s)} className="chip">
                     {s}
                   </button>
                 ))}
@@ -138,23 +136,23 @@ export function SearchDialog({ index, open, onClose }: { index: SearchEntry[]; o
                 <Link
                   href={`/p/${entry.slug}`}
                   onClick={onClose}
-                  className="flex min-h-14 items-center gap-3 rounded-[14px] p-2 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-well"
+                  className="flex min-h-14 items-center gap-3 rounded-sm p-2 transition-colors duration-[var(--dur-hover)] ease-out focus-visible:bg-hover active:bg-hover [@media(hover:hover)_and_(pointer:fine)]:hover:bg-hover"
                 >
-                  <ProductPhoto src={entry.image} alt="" size={44} radius={10} />
+                  <ProductPhoto src={entry.image} alt="" size={44} radius="xs" />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px] font-semibold">{entry.name}</span>
-                    <span className="block truncate text-[12.5px] text-ink-2">
+                    <span className="block truncate text-md font-semibold">{entry.name}</span>
+                    <span className="block truncate text-xs text-ink-2">
                       {entry.categoryName}, {entry.origin}
                     </span>
                   </span>
-                  <span className="mono shrink-0 text-[13px] font-bold">{formatRupiah(entry.priceIdr)}</span>
+                  <span className="mono shrink-0 text-sm font-bold">{formatRupiah(entry.priceIdr)}</span>
                 </Link>
               </li>
             ))}
           </ul>
           {zero && (
             <div className="p-2">
-              <p className="mb-4 text-[14px] text-ink-2">Belum ketemu “{deferred.trim()}” di daftar kami.</p>
+              <p className="mb-4 text-md text-ink-2">Belum ketemu “{deferred.trim()}” di daftar kami.</p>
               <RequestForm key={deferred} query={deferred} />
             </div>
           )}

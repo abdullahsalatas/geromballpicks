@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/product/product-detail";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getAllProducts, getLiveProductBySlug, getProductView } from "@/domains/catalog/repository";
 import { breadcrumbLd } from "@/domains/catalog/seo";
-import { container, siteUrl } from "@/lib/layout";
+import { container, pageTop, siteUrl } from "@/lib/layout";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 300;
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <div className={cn(container, "pt-4 md:pt-8")}>
+    <div className={cn(container, pageTop)}>
       <JsonLd data={productLd} />
       <JsonLd
         data={breadcrumbLd(base, [
@@ -70,17 +70,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           { name: view.name, path: `/p/${view.slug}` },
         ])}
       />
-      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1 text-[14px] text-ink-2">
-        <Link href="/" className="inline-flex min-h-11 items-center [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
-          Picks
-        </Link>
-        <span aria-hidden>›</span>
-        <Link href={`/c/${view.category}`} className="inline-flex min-h-11 items-center [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
-          {view.categoryName}
-        </Link>
-        <span aria-hidden>›</span>
-        <span className="text-ink">#{view.rank} di kategori ini</span>
-      </nav>
+      <Breadcrumb
+        className="mb-4"
+        items={[
+          { label: "Picks", href: "/" },
+          { label: view.categoryName, href: `/c/${view.category}` },
+          { label: `#${view.rank} di kategori ini` },
+        ]}
+      />
       <div className="max-w-[1040px]">
         <ProductDetail product={view} headingLevel="h1" attr={{ ref: "product", cat: view.category }} />
       </div>
